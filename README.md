@@ -79,43 +79,46 @@ The goal isn't necessarily to solve PC's cash flow problem through data alone. I
 
 ## 🔍 4. Preliminary Findings (EDA):
 
-### 2026 Accounts Receivable Analysis
+### 2026 Receivables Exposure: Where the Risk Lies
 
-I started by looking at Accounts Receivable (AR). For a buy-and-sell business, managing receivables is crucial since the company pays suppliers first before collecting from customers. This makes working capital an important part of keeping operations running.
+I started by looking at Accounts Receivable (AR). For a buy-and-sell business, the company pays suppliers first before collecting from customers, so managing AR is important to keep cash flowing and operations running.
 
-Looking at the 2026 data, here are some of the key insights I found:
+Here are some of the key insights I found in the 2026 data and what they reveal about the company's AR situation:
 - As of Dec 4, **27% of total AR issued in 2026 remains unpaid (₱34.2M), with 10% (₱12.9M) already overdue.** *(Figure A)*
 
 - **PC highlights prolonged periods of AR exposure of up to 7 months**. The trend shows that invoices issued at least six months ago remain unsettled (June–December). This also implies that overall cashflow exposure potentially extends further -- when accounting for AP lead time from purchase order date. *(Figure A)*
 
-- **Long-term exposure is predominantly driven by extended payment terms (120 days), as well as 'unspecified' payment arrangements.** 120-day terms account for 47% of total unpaid AR, while 73% of unpaid AR under 'unspecified' payment terms is already overdue. *(Figure B)*
+- **Long-term exposure is predominantly driven by extended payment terms (120 days), as well as 'unspecified' payment arrangements.** 120-day terms account for 47% of total unpaid AR, while 73% of unpaid AR under 'unspecified' payment terms is already overdue. *(Figure B & C)*
 
-- **Median Overdue AR on average is 37 days; with most customers belonging in the 0-60 aging bucket.** But some customers reached up to 180 days+ with 1 reaching 310 days unpaid. *(Figure C)*
+- **While most overdue accounts fall within the 0–60-day aging bucket, some customers have significantly longer delays.** A few accounts exceed 180 days overdue, with one reaching 310 days. *(Figure D)*
 
-- **Furthermore, these unpaid and overdue AR is highly concentrated among a few customers.** Of the 60 customers with unpaid balances, the top 15 account for 83% of total unpaid AR. PMG, Mead, and Konica alone make up approximately 40%. This suggests that prioritizing collection follow-ups with these key accounts could significantly help reduce outstanding receivables exposure. *(Figures D & E)*
+- **Furthermore, these unpaid and overdue AR is highly concentrated among a few customers.** Of the 60 customers with unpaid balances, the top 15 account for 83% of total unpaid AR. PMG, Mead, and Konica alone make up approximately 40%. This suggests that prioritizing collection follow-ups with these key accounts could significantly help reduce outstanding receivables exposure. *(Figures E & F)*
 
 #### Figure A
 
-![image_alt]()
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/edebbff7f6ecad0c174cb18e26d6ee97bda9b9f3/charts/ar_2026.png)
   
 
-#### Figure B 
+#### Figure B & C
 
-![image_alt]()
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/edebbff7f6ecad0c174cb18e26d6ee97bda9b9f3/charts/unpaid_ar_breakdown.png)
+
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/edebbff7f6ecad0c174cb18e26d6ee97bda9b9f3/charts/unpaid_ar_by_terms.png)
 
 
-#### Figure C
+#### Figure D
 
-![image_alt]()
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/edebbff7f6ecad0c174cb18e26d6ee97bda9b9f3/charts/ar_overdue_distribution.png)
 
-#### Figure D & E
+
+#### Figure E & F
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/5de7392686be4c09f325a7e7e639d13f4c6259a8/charts/top_15_unpaid.png)
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/5de7392686be4c09f325a7e7e639d13f4c6259a8/charts/top_15_unpaid_bar.png)
   
 
-
+### 2026 Customer Sales Analysis
 
 
 
