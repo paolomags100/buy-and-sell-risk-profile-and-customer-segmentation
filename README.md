@@ -58,27 +58,51 @@ The following datasets were extracted:
 
 ## ⚙️ 3. Methodology
 
-With PC having only recently adopted Odoo in late 2025, I saw an opportunity to make better use of the data already available in the business.
+With PC having recently adopted Odoo in late 2025, I saw an opportunity to make better use of the data already available in the business.
 
-I started by bringing together data that was previously viewed separately — sales, customer, invoice, and receivables data. Using my data science and programming skills, I integrated these datasets, created new features, and explored the data to uncover patterns that might otherwise go unnoticed.
+I started by bringing together previously separate datasets covering sales, customers, invoices, and accounts receivable. Using Python and data science techniques, I integrated the datasets, developed relevant features, and explored the data to uncover patterns that could support better business decisions.
 
-More than just looking at AR figures, I wanted to understand PC's customers better: who they are, how they buy, how often they come back, and how they pay.
+The project follows a structured Data Science workflow:
+
+*Note: All steps are carried out using Python.*
+
+1. **Data Preparation & Understanding** – Exploring the available data and connecting to the Odoo database through its API.
+2. **Data Cleaning** – Fixing inconsistencies, duplicates, and missing values.
+3. **Data Validation** – Checking if the numbers match actual business records and stakeholder figures.
+4. **Feature Engineering** – Creating new metrics and variables from the available data.
+5. **Exploratory Data Analysis (EDA)** – Looking for trends, patterns, and interesting findings.
+6. **Customer Segmentation** – Grouping customers based on revenue, purchasing behavior, and payment risk.
+7. **Further Analysis** – Exploring other areas as the project develops.
+
 
 The goal isn't necessarily to solve PC's cash flow problem through data alone. It's to give the executive team a better view of the business, with useful metrics and practical tools to help them understand their customers, assess risks, and make more informed decisions.
 
 ## 🔍 4. Preliminary Findings (EDA):
 
-My starting point was to look at Accounts Receivable. As for a buy and sell business this is crucial to manage and continue operations -- given the company PAYS suppliers first before COLLECTING payments. So working capital is a heavy reliant lever for the company to keep funding projects
+### Accounts Receivable Analysis
 
-Looking at 2026 data; Here are the key insights I found
-- As of today, unpaid AR makes up 20% 
-- Unpaid AR is spread out across a few companies; implying only a few customers
-- The company has accumulated 20% of their total AR; implying
-- Unpaid AR 
-- 
+I started by looking at Accounts Receivable (AR). For a buy-and-sell business, managing receivables is crucial since the company pays suppliers first before collecting from customers. This makes working capital an important part of keeping operations running.
+
+Looking at the 2026 data, here are some of the key insights I found:
+- As of Dec 4 26.6% of total AR remains unpaid (P34.2M). More notably P12.9M are already overdue. **(Figure A)**
+  
+- An obivous trend shows that invoices issued at least six months ago remains unsettled (June - Dec), the AR exposure is enough to show Promo Central can work on prolonged periods of **working capital exposure** throughout 2026 for up to 6 months; can reach longer if to account for days of AP (purchase order date)
+
+#### Figure A
+
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/c515036ea73e18c697ebd7234f4bd87ab67defb8/charts/ar_2026.png)
+  
+- On average among Overdue AR is 37 days (median); a few customers reached between 50 - 310 (max) days unpaid.
+
+#### Figure B
+
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/c515036ea73e18c697ebd7234f4bd87ab67defb8/charts/ar_overdue_distribution.png)
+  
+- Furthermore, these Unpaid & Overdue receivables is **concentrated on a few customers**; out of 60 unpaying (30 fully unpaid & 30 partially paid) customers - the top 15 customers with most unpaid AR make up already 83% of total unpaid AR; implying follows up these AR's would be beneficial to keep exposure low
+  
+- Long Payment terms pre-dominantly drive the exposure. With most unsettled receivables are from the 120 days payment terms (46%) followed by 30 days (20%)
 
 
-Next was to look at who's generating their sales? Is it concentrated on a few or spread out?
 
 
 ## 🧩 5. Customer Segmentation Framework:
