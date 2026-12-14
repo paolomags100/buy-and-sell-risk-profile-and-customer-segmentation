@@ -141,7 +141,7 @@ Who pays on time? Evaluates payment terms, outstanding receivables, and payment 
 
 ### 2. Revenue Contribution Segment (Rule-Based)
 
-Next I grouped segments based on who has generated the most revenue(untaxed sales) for the company in 2026; and divided them into 3 simple groupings *(Figure A)*
+Next I created segments based on who has generated the most revenue(untaxed sales) for the company in 2026; and divided them into 3 simple groupings *(Figure A)*
 
 **🐋 Whales (PHP 3M+ sales)** 5 customers who suprrisingly made up 55% of total untaxed sales
 
@@ -156,6 +156,15 @@ Looking at the trend; it is obvious to see that the combined purchases of Whales
 
 **Meaning the business heavily dependent on retaining and servicing Whales & Dolphin accounts**
 
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/a21784bb21afdd5c6141c7acc4991fc702211a36/charts/revenue_by_month_segment.png)
+
+
+#### Sample Revenue Segments -- Top 10 Customers
+
+Below is showing how the segment is added on the added side by side the customer on 10 segments. Interestingly enough 2 characteristics can be said mostly about all whales and most dolphins vs. the average repeat customer:
+
+1. **They either buy in higher amounts per order** (average order value above ₱69K).
+2. **Or they buy a bit more frequently** (more than 4 orders).
 
 
 ### 3. Customer Loyalty Segment (Rule-Based)
