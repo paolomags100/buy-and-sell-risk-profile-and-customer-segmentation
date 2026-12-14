@@ -161,11 +161,14 @@ Looking at the trend; it is obvious to see that the combined purchases of Whales
 
 #### Sample Revenue Segments -- Top 10 Customers
 
-Below is showing how the segment is added on the added side by side the customer on 10 segments. Interestingly enough 2 characteristics can be said mostly about all whales and most dolphins vs. the average repeat customer:
+Below is showing how the segment is added on the data side by side the top 10 customers by sales. 
 
-1. **They either buy in higher amounts per order** (average order value above ₱69K).
-2. **Or they buy a bit more frequently** (more than 4 orders).
+Interestingly enough 2 characteristics can be said mostly about all whales and most dolphins vs. the average repeat customer:
 
+1. **They either buy in much higher amounts per order** (average order value above ₱69K).
+2. **OR they buy a bit more frequently** (more than 4 orders).
+
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/4ca60aa6c50b838c44beb18e93f9292d8f900710/charts/top_10_revenue.png)
 
 ### 3. Customer Loyalty Segment (Rule-Based)
 Who keeps coming back? Looks at purchasing frequency and recency to understand customer engagement.
