@@ -191,24 +191,20 @@ Lastly, I grouped segments based on purchasing behaviour to capture frequency an
 | Established Bulk |  meets both **established** and **high-value criteria** |
 
 **Thresholds:**
-- **High-Value:** AOV ≥ ₱150K AND average basket size ≥ 1,000 units.
+- **High-Value:** AOV ≥ ₱150K OR average basket size ≥ 1,000 units.
 - **Established:** > 10 orders and > 5 months active.
 - **Developing:** ≥ 2 orders but does not meet established criteria.
 
-#### Here's the actual results
+#### Here's the segmentation
 
-1. **Established Bulk customers stand out in purchasing consistency.** They have the highest order frequency (23–84 orders), largest basket sizes (up to 152,446 units), and months active purchasing (7–11 months).
+![image_alt]()
 
-2. **Developing High-Value customers show promising potential.** Despite having only 2–7 orders and 1–6 months of activity, they already have high AOV and basket sizes. They could become Established Bulk customers as they continue purchasing.
+#### Opportunity - High Value First Timers AND Developing Mid-High Value
 
-![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/6e0516686ea4f60040233cd2fc6a256742456d40/charts/loyalty_segment_profile.png)
-
-#### Side by Side
-
-![image_alt]
+![image_alt]()
 
 
-![image_alt]
+
 
 ## 🔍 5. Customer Profiles: Insights
 
