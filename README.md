@@ -118,32 +118,32 @@ Here are some of the key insights I found in the 2026 data and what they reveal 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/5de7392686be4c09f325a7e7e639d13f4c6259a8/charts/top_15_unpaid_bar.png)
   
 
-### 2026 Customer Sales Analysis
-
-
-
-### Key Takeaways:
-- Just like
 
 ## 🧩 5. Customer Segmentation Framework:
 
-I looked to group PC's customers across three dimensions: **revenue contribution, purchasing behavior, and cash-flow risk.** Each dimension tells a different part of the puzzle, and grouping them together gives us a much better picture of who our customers really are. This makes up a comprehensive profile
+I grouped PC's customers across three dimensions: **cash-flow risk, revenue contribution, and purchasing behavior.** The main focus is cash-flow risk because generating sales does not always mean the business is getting paid on time. Revenue contribution and purchasing behavior provide additional context on how important each customer is to the business and how they buy.
 
 The idea is simple: **not all revenue is created equal.** A customer may generate millions in sales, but how often do they buy? How big are their purchases per order? And more importantly, how well do they pay?
 
-I used **rule-based segmentation** to group customers based on thresholds from key business metrics. This approach provides a simple yet practical way to classify customers compared to other data science techniques.
+I used **rule-based segmentation** to group customers based on thresholds from key business metrics. This is a simple yet practical way to classify customers based on actual business activity.
 
-*(For example, customers who purchased in 5 or more months AND had 10 or more total orders YTD can be classified as an **established/loyal buyer**)*
+*(For example, customers who purchased in 5 or more months AND had 10 or more total orders YTD can be classified as an **established buyer**.)*
+
+The goal is to build a **data-driven picture of PC's current customer portfolio**, identify which customers carry the most cash-flow risk, and use the other two dimensions to help prioritize actions. 
+
+This gives management a clearer basis for deciding who to monitor, retain, develop, or reassess.
 
 
-### 1. Cash-Flow Risk Segment
+### 1. Cash-Flow Risk Segment 
+
+#### ***WORK IN PROGRESS***
 Who pays on time? Evaluates payment terms, outstanding receivables, and payment behavior to understand the cash-flow implications of each customer.
 
 ### 2. Revenue Contribution Segment (Rule-Based)
 
 Next I created segments based on who has generated the most revenue(untaxed sales) for the company in 2026; and divided them into 3 simple groupings *(Figure A)*
 
-**🐋 Whales (PHP 3M+ sales)** 5 customers who suprrisingly made up 55% of total untaxed sales
+**🐋 Whales (PHP 3M+ sales):** 5 customers who suprrisingly made up 55% of total untaxed sales
 
 **🐬 Dolphins (PHP 500K - 3M):** 22 customers who made up 31%
 
@@ -197,17 +197,14 @@ Lastly, I grouped segments based on purchasing behaviour to capture frequency an
 
 #### Here's the segmentation
 
-![image_alt]()
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/0dcbd9a6c92cfa84f9f64982a064f5e434c30812/charts/loyalty_segment_profile.png)
 
-#### Opportunity - High Value First Timers AND Developing Mid-High Value
+#### Combining revenue & purchasing behaviour segment
 
-![image_alt]()
+Opportunity Found - High Value First Timers AND Developing Mid-High Value
+
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/0dcbd9a6c92cfa84f9f64982a064f5e434c30812/charts/loyalty_segment.png)
 
 
+## 🤖 5. Combining Porfolio
 
-
-## 🔍 5. Customer Profiles: Insights
-
-## 🤖 6. Data Science Experiment: K-Means Clustering on Loyalty Segment
-
-## 
