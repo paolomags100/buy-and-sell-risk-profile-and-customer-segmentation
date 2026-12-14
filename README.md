@@ -122,9 +122,12 @@ Here are some of the key insights I found in the 2026 data and what they reveal 
 
 
 
+### Key Takeaways:
+- Just like
+
 ## 🧩 5. Customer Segmentation Framework:
 
-I looked to group PC's customers across three dimensions: **revenue contribution, purchasing behavior, and cash-flow risk.** Each dimension tells a different part of the puzzle, and grouping them together gives us a much better picture of who our customers really are.
+I looked to group PC's customers across three dimensions: **revenue contribution, purchasing behavior, and cash-flow risk.** Each dimension tells a different part of the puzzle, and grouping them together gives us a much better picture of who our customers really are. This makes up a comprehensive profile
 
 The idea is simple: **not all revenue is created equal.** A customer may generate millions in sales, but how often do they buy? How big are their purchases per order? And more importantly, how well do they pay?
 
@@ -137,7 +140,23 @@ I used **rule-based segmentation** to group customers based on thresholds from k
 Who pays on time? Evaluates payment terms, outstanding receivables, and payment behavior to understand the cash-flow implications of each customer.
 
 ### 2. Revenue Contribution Segment (Rule-Based)
-Who brings in the money? I experimented with different amounts -- ultimately I chose this
+
+Next I grouped segments based on who has generated the most revenue(untaxed sales) for the company in 2026; and divided them into 3 simple groupings *(Figure A)*
+
+**🐋 Whales (PHP 3M+ sales)** 5 customers who suprrisingly made up 55% of total untaxed sales
+
+**🐬 Dolphins (PHP 500K - 3M):** 22 customers who made up 31%
+
+**🐟 Fish (> PHP 500K):** 113 customers who make up the remaining 14%
+
+
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/c664d29fcecb60bee4f3f7ccc01de5f8fd9b26ec/charts/revenue_segment.png)
+
+Looking at the trend; it is obvious to see that the combined purchases of Whales & Dolphins easily make up atleast 70% of total sales in **most** months; especially during seasonalities of high orders. 
+
+**Meaning the business heavily dependent on retaining and servicing Whales & Dolphin accounts**
+
+
 
 ### 3. Customer Loyalty Segment (Rule-Based)
 Who keeps coming back? Looks at purchasing frequency and recency to understand customer engagement.
