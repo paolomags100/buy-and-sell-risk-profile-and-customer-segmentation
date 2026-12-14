@@ -150,7 +150,7 @@ Next I created segments based on who has generated the most revenue(untaxed sale
 **🐟 Fish (> PHP 500K):** 113 customers who make up the remaining 14%
 
 
-![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/c664d29fcecb60bee4f3f7ccc01de5f8fd9b26ec/charts/revenue_segment.png)
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/6e0516686ea4f60040233cd2fc6a256742456d40/charts/revenue_segment.png)
 
 Looking at the trend; it is obvious to see that the combined purchases of Whales & Dolphins easily make up atleast 70% of total sales in **most** months; especially during seasonalities of high orders. 
 
@@ -170,8 +170,45 @@ Interestingly enough 2 characteristics can be said mostly about all whales and m
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/4ca60aa6c50b838c44beb18e93f9292d8f900710/charts/top_10_revenue.png)
 
-### 3. Customer Loyalty Segment (Rule-Based)
+### 3. Purchasing Behaviour Segment (Rule-Based)
 Who keeps coming back? Looks at purchasing frequency and recency to understand customer engagement.
+
+Lastly, I grouped segments based on purchasing behaviour to capture frequency and value potential
+- months active purchasing
+- average order value
+- average basket size
+- first time buyer or repeat purchaser
+
+
+#### Here's how I set the critera:
+
+| Segment | Criteria |
+|---|---|
+| Small First-Time | 1 order; does not meet **high-value criteria** |
+| High-Value First-Time | 1 order; meets **high-value criteria**|
+| Developing Mid-Value | ≥ 2 orders; does not meet **high-value criteria** |
+| Developing High-Value | ≥ 2 orders; meets **high-value criteria** |
+| Established Bulk |  meets both **established** and **high-value criteria** |
+
+**Thresholds:**
+- **High-Value:** AOV ≥ ₱150K AND average basket size ≥ 1,000 units.
+- **Established:** > 10 orders and > 5 months active.
+- **Developing:** ≥ 2 orders but does not meet established criteria.
+
+#### Here's the actual results
+
+1. **Established Bulk customers stand out in purchasing consistency.** They have the highest order frequency (23–84 orders), largest basket sizes (up to 152,446 units), and months active purchasing (7–11 months).
+
+2. **Developing High-Value customers show promising potential.** Despite having only 2–7 orders and 1–6 months of activity, they already have high AOV and basket sizes. They could become Established Bulk customers as they continue purchasing.
+
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/6e0516686ea4f60040233cd2fc6a256742456d40/charts/loyalty_segment_profile.png)
+
+#### Side by Side
+
+![image_alt]
+
+
+![image_alt]
 
 ## 🔍 5. Customer Profiles: Insights
 
