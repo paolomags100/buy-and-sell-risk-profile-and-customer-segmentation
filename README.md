@@ -124,10 +124,10 @@ One of the main goals of this project is to build a complete customer segmentati
 
 An example 'type' of what an 'ideal' and 'seemingly ideal' customer are below:
  
-- **Ideal Customer – BDO Unibank:** Relatively short payment terms (30 days), pays on time, generates millions in revenue, and has been actively ordering throughout the year.
-- **Strong Revenue but Not Ideal – PMG Integrated:** Generates extremely high revenue and orders frequently, but poses a cash-flow risk due to long payment terms (120 days), with half of its invoices overdue.
+- **Ideal Customer: BDO Unibank *(rank 5 in sales)* -** Relatively short payment terms (30 days), pays on time, generates millions in revenue, and has been actively ordering throughout the year.
+- **Strong Revenue but Not Ideal: PMG Integrated *(rank 1 in sales)* -** Generates extremely high revenue and orders frequently, but poses a cash-flow risk due to long payment terms (120 days), with half of its invoices overdue.
 
-![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/12a870b630ff567832155c90fb3e77fe2da01cdd/charts/sample-ideal-customer.png)
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/dbeeeffb9b3d1e517ef73e25ee7c39c35ae37e25/charts/sample-ideal-customer.png)
 
 ### So how will I be building and approaching this framework?
 --- 
