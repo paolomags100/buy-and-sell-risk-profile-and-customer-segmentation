@@ -16,20 +16,20 @@ The company has been facing cash flow challenges, often receiving large purchase
 
 This also highlights the need for better visibility into customer potential & payment behavior, helping PromoCentral identify which companies are valuable, reliable and which pose greater financial risk. 
 
-With better **customer profiling** and **cashflow forecasting** the company can work to navigate through their customers better to manage its working capital, and prepare for periods of high demand, especially during the periods of high orders.
+With better **customer profiling** and **forecasting** the company can work to navigate through their customers better to manage its working capital, and prepare for periods of high demand, especially during the periods of high orders.
 
 Given these challenges, below are the primary objectives of this Data Science Project
 
 ### 🎯 Key Objectives of the Data Science Project:
 
-### A. Improve Customer Profile via 360 Segmentation
-- Provide insights into PC's customer base through sales contribution, purchasing behavior, and payment patterns.
-- Apply **rule-based segmentation** to identify high-value, loyal, and at-risk customers.
-- Provide recommendations on which customers to prioritize, develop, or monitor.
+### A. Build a Customer Segmentation Framework & Scoring Model (Profiling)
+- Build and provide insights into PC's customer base through 3 dimensions: cash-flow risk, revenue contribution & purchasing behavior.
+- Apply **rule-based segmentation** to identify the ideal customers
+- Provide a scoring model on which 'best' customer profile to prioritize for growth.
 
 ### B. Integrate Cash-Flow Risk & Credit Scoring
 - Analyze how customer payment terms and late payments, especially among high-revenue customers, impact PC's working capital and cash flow.
-- Develop a **credit scoring framework** using payment terms, transaction history, receivables, and payment behavior to assess customer risk.
+- Develop a **credit scoring framework** using payment terms, transaction history, collections and receivables, and payment behavior to assess customer overall risk.
 - Simulate tax adjustments on projected sales to assess their potential financial impact.
 
 ### Expected Deliverables
@@ -119,20 +119,32 @@ Here are some of the key insights I found in the 2026 data and what they reveal 
   
 
 
-## 🧩 5. Customer Segmentation Framework:
+## 🧩 5. Building the Customer Segmentation Framework:
 
-I grouped PC's customers across three dimensions: **cash-flow risk, revenue contribution, and purchasing behavior.** The main focus is cash-flow risk because generating sales does not always mean the business is getting paid on time. Revenue contribution and purchasing behavior provide additional context on how important each customer is to the business and how they buy.
+One of the main goals of this project is to build a complete customer segmentation framework based on the data that will help PC identify their ideal customers to target & prioritize.
 
-The idea is simple: **not all revenue is created equal.** A customer may generate millions in sales, but how often do they buy? How big are their purchases per order? And more importantly, how well do they pay?
+An example 'type' of what an 'ideal' and 'seemingly ideal' customer are below:
+ 
+**Ideal Customer** -> BDO Unibank -- who has relatively short payment terms (30 days), pays on time, generates millions in revenue and has been active in ordering throughout the entire year.
 
-I used **rule-based segmentation** to group customers based on thresholds from key business metrics. This is a simple yet practical way to classify customers based on actual business activity.
+**Strong revenue but not Ideal** -> PMG Integrated -- even though generates extremely high revenue and orders frequently - they pose risk to cashflow due to long payment terms (120 days) and 1/2 of their invoices are overdue.
 
-*(For example, customers who purchased in 5 or more months AND had 10 or more total orders YTD can be classified as an **established buyer**.)*
+### So how will I be building and approaching this framework?
+--- 
 
-The goal is to build a **data-driven picture of PC's current customer portfolio**, identify which customers carry the most cash-flow risk, and use the other two dimensions to help prioritize actions. 
+To build the segmentation framework -- I determined should be based on ACTUAL data combining 3 overarching key dimensions to determine the 'idealness' of this customer. 
 
-This gives management a clearer basis for deciding who to monitor, retain, develop, or reassess.
+1. **Cash Flow Risk** - How much does the customer impact cashflow? Factoring in features like payment terms, overdue AR & payment ratio
+   
+2. **Revenue Contribution** - How much revenue does the customer bring in? Factoring in lifetime revenue contribution in 2026
+   
+3. **Purchasing Behaviour** - And How frequent does the customer purchase? Factoring in months active, total orders, average order value and 
 
+Additionally further datapoints will be added to provide other useful information such as ***Recency*** 
+
+- To determine how recent they have ordered from PC. Data points like 'days since last purchase' and 'last 90 day orders' will provide further additional useful context
+
+I used **rule-based segmentation** approach to classify customers based on thresholds from key business metrics. This is a simple yet practical way to classify customers based on actual business activity.
 
 ### 1. Cash-Flow Risk Segment 
 
@@ -141,7 +153,9 @@ Who pays on time? Evaluates payment terms, outstanding receivables, and payment 
 
 ### 2. Revenue Contribution Segment (Rule-Based)
 
-Next I created segments based on who has generated the most revenue(untaxed sales) for the company in 2026; and divided them into 3 simple groupings 
+Next I created segments based on who has generated the most ACTUAL revenue(untaxed sales) for the company in 2026; and divided them into 3 simple groupings: Whales, Dolphins and Fish (with the help of Joey and Kim)
+
+Using the pareto principle (20% of effort accounts for 80% of the results); 20% of the customers here should account for 80% of revenue. Below you can see the breakdown
 
 **🐋 Whales (PHP 3M+ sales):** 5 customers who suprrisingly made up 55% of total untaxed sales
 
@@ -162,23 +176,17 @@ Looking at the trend; it is obvious to see that the combined purchases of Whales
 
 Below is showing how the segment is added on the data side by side the top 10 customers by sales. 
 
-Interestingly enough 2 characteristics can be said mostly about all whales and most dolphins vs. the average repeat customer:
-
-1. **They either buy in much higher amounts per order** (average order value above ₱69K).
-2. **OR they buy a bit more frequently** (more than 4 orders).
-
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/4ca60aa6c50b838c44beb18e93f9292d8f900710/charts/top_10_revenue.png)
 
 ### 3. Purchasing Behaviour Segment (Rule-Based)
-Who keeps coming back? Looks at purchasing frequency and recency to understand customer engagement.
 
-Lastly, I grouped segments based on purchasing behaviour to capture frequency and value potential
+Lastly, I grouped segments based on purchasing behaviour to capture frequency, value per order and repeat purchasing
 - months active purchasing
 - average order value
 - average basket size
 - first time buyer or repeat purchaser
 
-#### Here's how I set the critera:
+#### Here's how I set the behaviour criteria:
 
 | Segment | Criteria |
 |---|---|
@@ -193,16 +201,25 @@ Lastly, I grouped segments based on purchasing behaviour to capture frequency an
 - **Established:** > 10 orders and > 5 months active.
 - **Developing:** ≥ 2 orders but does not meet established criteria.
 
-#### Here's the segmentation
+#### Segmentation Results
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/0dcbd9a6c92cfa84f9f64982a064f5e434c30812/charts/loyalty_segment_profile.png)
 
-#### Combining revenue & purchasing behaviour segment
+#### Opportunity to Grow These Types:
 
-Opportunity Found - High Value First Timers AND Developing Mid-High Value
+There's Opportunity Found to Grow these customers
+
+**1. Developing High Value** - make up 38% of total sales spread across only 22 customers
+
+**2. Developing Mid Value** - make up 7% of total spread across 31 customers
+
+**3. High Value First Timers** - make up 7% of total sales spread across 24 customers
+
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/0dcbd9a6c92cfa84f9f64982a064f5e434c30812/charts/loyalty_segment.png)
 
 
-## 🤖 5. Combining Porfolio
+## 🤖 5. Combining Everything into a Prioritization Scoring Model
+
+Here I will model out a score combining these 3 segments; each with different weights based on importance
 
