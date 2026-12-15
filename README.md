@@ -60,7 +60,7 @@ The following datasets were extracted:
 
 With PC having recently adopted Odoo in late 2025, I saw an opportunity to make better use of the data already available in the business.
 
-I started by bringing together previously separate datasets covering sales, customers, invoices, and accounts receivable. Using Python and data science techniques, I integrated the datasets, developed relevant features, and explored the data to uncover patterns that could support better business decisions.
+I started by bringing together previously separate datasets covering sales, customers, invoices, and accounts receivable. Using Python and data science techniques, I integrated the datasets, modelled new relevant features/data points, and explored the data to uncover patterns that could support better business decisions.
 
 The project follows a structured Data Science workflow:
 
@@ -73,7 +73,6 @@ The project follows a structured Data Science workflow:
 5. **Exploratory Data Analysis (EDA)** – Looking for trends, patterns, and interesting findings.
 6. **Customer Segmentation** – Grouping customers based on revenue, purchasing behavior, and payment risk.
 7. **Further Analysis** – Exploring other areas as the project develops.
-
 
 The goal isn't necessarily to solve PC's cash flow problem through data alone. It's to give the executive team a better view of the business, with useful metrics and practical tools to help them understand their customers, assess risks, and make more informed decisions.
 
@@ -125,33 +124,36 @@ One of the main goals of this project is to build a complete customer segmentati
 
 An example 'type' of what an 'ideal' and 'seemingly ideal' customer are below:
  
-**Ideal Customer** -> BDO Unibank -- who has relatively short payment terms (30 days), pays on time, generates millions in revenue and has been active in ordering throughout the entire year.
+- **Ideal Customer – BDO Unibank:** Relatively short payment terms (30 days), pays on time, generates millions in revenue, and has been actively ordering throughout the year.
+- **Strong Revenue but Not Ideal – PMG Integrated:** Generates extremely high revenue and orders frequently, but poses a cash-flow risk due to long payment terms (120 days), with half of its invoices overdue.
 
-**Strong revenue but not Ideal** -> PMG Integrated -- even though generates extremely high revenue and orders frequently - they pose risk to cashflow due to long payment terms (120 days) and 1/2 of their invoices are overdue.
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/12a870b630ff567832155c90fb3e77fe2da01cdd/charts/sample-ideal-customer.png)
 
 ### So how will I be building and approaching this framework?
 --- 
 
-To build the segmentation framework -- I determined should be based on ACTUAL data combining 3 overarching key dimensions to determine the 'idealness' of this customer. 
+To build the segmentation framework -- I determined should be based on ACTUAL data combining 3 overarching key dimensions to determine the 'idealness' of each customer. 
 
 1. **Cash Flow Risk** - How much does the customer impact cashflow? Factoring in features like payment terms, overdue AR & payment ratio
    
 2. **Revenue Contribution** - How much revenue does the customer bring in? Factoring in lifetime revenue contribution in 2026
    
-3. **Purchasing Behaviour** - And How frequent does the customer purchase? Factoring in months active, total orders, average order value and 
+3. **Purchasing Behaviour** - And How frequent does the customer purchase and how valuable are the orders? Factoring in months active, total orders, average order value and average basket size
 
-Additionally further datapoints will be added to provide other useful information such as ***Recency*** 
+Additionally, further datapoints will be calculated and added to provide other useful information such as ***Recency*** 
 
-- To determine how recent they have ordered from PC. Data points like 'days since last purchase' and 'last 90 day orders' will provide further additional useful context
+- Recency To determine how recent they have ordered from PC. Data points like 'days since last purchase' and 'last 90 day orders' will provide further additional useful context
 
-I used **rule-based segmentation** approach to classify customers based on thresholds from key business metrics. This is a simple yet practical way to classify customers based on actual business activity.
+The full datapoints I've calculated and added list will be shown somewhere on this document
 
-### 1. Cash-Flow Risk Segment 
+Lasty, I used **rule-based segmentation** approach to classify customers based on thresholds from key business metrics. This is a simple yet practical way to classify customers based on actual business activity.
+
+### 1. Cash-Flow Risk Segmentation
 
 #### ***WORK IN PROGRESS***
 Who pays on time? Evaluates payment terms, outstanding receivables, and payment behavior to understand the cash-flow implications of each customer.
 
-### 2. Revenue Contribution Segment (Rule-Based)
+### 2. Revenue Contribution Segmentation (Rule-Based)
 
 Next I created segments based on who has generated the most ACTUAL revenue(untaxed sales) for the company in 2026; and divided them into 3 simple groupings: Whales, Dolphins and Fish (with the help of Joey and Kim)
 
@@ -172,13 +174,15 @@ Looking at the trend; it is obvious to see that the combined purchases of Whales
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/a21784bb21afdd5c6141c7acc4991fc702211a36/charts/revenue_by_month_segment.png)
 
+
+
 #### Sample Revenue Segments -- Top 10 Customers
 
 Below is showing how the segment is added on the data side by side the top 10 customers by sales. 
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/4ca60aa6c50b838c44beb18e93f9292d8f900710/charts/top_10_revenue.png)
 
-### 3. Purchasing Behaviour Segment (Rule-Based)
+### 3. Purchasing Behaviour Segmentation (Rule-Based)
 
 Lastly, I grouped segments based on purchasing behaviour to capture frequency, value per order and repeat purchasing
 - months active purchasing
