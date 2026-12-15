@@ -88,16 +88,14 @@ Here are some of the key insights I found in the 2026 data and what they reveal 
 
 - **PC highlights prolonged periods of AR exposure of up to 7 months**. The trend shows that invoices issued at least six months ago remain unsettled (June–December). This also implies that overall cashflow exposure potentially extends further -- when accounting for AP lead time from purchase order date. *(Figure A)*
 
-- **Long-term exposure is predominantly driven by extended payment terms (120 days), as well as 'unspecified' payment arrangements.** 120-day terms account for 47% of total unpaid AR, while 73% of unpaid AR under 'unspecified' payment terms is already overdue. *(Figure B & C)*
-
-- **While most overdue accounts fall within the 0–60-day aging bucket, some customers have significantly longer delays.** A few accounts exceed 180 days overdue, with one reaching 310 days. *(Figure D)*
-
-- **Furthermore, these unpaid and overdue AR is highly concentrated among a few customers.** Of the 60 customers with unpaid balances, the top 15 account for 83% of total unpaid AR. PMG, Mead, and Konica alone make up approximately 40%. This suggests that prioritizing collection follow-ups with these key accounts could significantly help reduce outstanding receivables exposure. *(Figures E & F)*
+*AR exposure - represents the period during in which how long the company's cash remains tied up in unpaid customer receivables. if the assumption is all customers pay on time the max expected exposure is 4 months*
 
 #### Figure A
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/edebbff7f6ecad0c174cb18e26d6ee97bda9b9f3/charts/ar_2026.png)
   
+
+- **The long-term exposure is predominantly driven by extended payment terms (120 days), as well as 'unspecified' payment arrangements.** 120-day terms account for 16.1M (47%) of total unpaid AR, while 73% of unpaid AR under 'unspecified' payment terms is already overdue. *(Figure B & C)*
 
 #### Figure B & C
 
@@ -105,11 +103,13 @@ Here are some of the key insights I found in the 2026 data and what they reveal 
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/edebbff7f6ecad0c174cb18e26d6ee97bda9b9f3/charts/unpaid_ar_by_terms.png)
 
+- **While most overdue accounts fall within the 0–60-day aging bucket, some customers have significantly longer delays.** A few accounts exceed 180 days overdue, with one reaching 310 days. *(Figure D)*
 
 #### Figure D
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/edebbff7f6ecad0c174cb18e26d6ee97bda9b9f3/charts/ar_overdue_distribution.png)
 
+- **Furthermore, these unpaid and overdue AR is highly concentrated among a few customers.** Of the 60 customers with unpaid balances, the top 15 account for 83% of total unpaid AR. PMG, Mead, and Konica alone make up approximately 40%. This suggests that prioritizing collection follow-ups with these key accounts could significantly help reduce outstanding receivables exposure. *(Figures E & F)*
 
 #### Figure E & F
 
@@ -141,7 +141,7 @@ Who pays on time? Evaluates payment terms, outstanding receivables, and payment 
 
 ### 2. Revenue Contribution Segment (Rule-Based)
 
-Next I created segments based on who has generated the most revenue(untaxed sales) for the company in 2026; and divided them into 3 simple groupings *(Figure A)*
+Next I created segments based on who has generated the most revenue(untaxed sales) for the company in 2026; and divided them into 3 simple groupings 
 
 **🐋 Whales (PHP 3M+ sales):** 5 customers who suprrisingly made up 55% of total untaxed sales
 
@@ -157,7 +157,6 @@ Looking at the trend; it is obvious to see that the combined purchases of Whales
 **Meaning the business heavily dependent on retaining and servicing Whales & Dolphin accounts**
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/a21784bb21afdd5c6141c7acc4991fc702211a36/charts/revenue_by_month_segment.png)
-
 
 #### Sample Revenue Segments -- Top 10 Customers
 
@@ -178,7 +177,6 @@ Lastly, I grouped segments based on purchasing behaviour to capture frequency an
 - average order value
 - average basket size
 - first time buyer or repeat purchaser
-
 
 #### Here's how I set the critera:
 
