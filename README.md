@@ -134,6 +134,8 @@ An example 'type' of what an 'ideal' and 'seemingly ideal' customer are below:
 
 To build the segmentation framework -- I determined should be based on ACTUAL data combining 3 overarching key dimensions to determine the 'idealness' of each customer. 
 
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/a110499b37eb84e265f0e5b55cbc178d4d83d0c9/charts/customer_segment_framework.png)
+
 1. **Cash Flow Risk** - How much does the customer impact cashflow? Factoring in features like payment terms, overdue AR & payment ratio
    
 2. **Revenue Contribution** - How much revenue does the customer bring in? Factoring in lifetime revenue contribution in 2026
