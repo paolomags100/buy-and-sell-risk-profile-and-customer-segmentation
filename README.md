@@ -23,24 +23,25 @@ Given these challenges, below are the primary objectives of this Data Science Pr
 ### 🎯 Key Objectives of the Data Science Project:
 
 ### A. Build a Customer Segmentation Framework & Scoring Model (Profiling)
-- Build and provide insights into PC's customer base through 3 dimensions: cash-flow risk, revenue contribution & purchasing behavior.
-- Apply **rule-based segmentation** to identify the ideal customers
-- Provide a scoring model on which 'best' customer profile to prioritize for growth.
+- Build and provide insights into PC's customer base through 3 main dimensions: cash-flow risk, revenue contribution & purchasing behavior. And Apply **rule-based segmentation** to identify the ideal customers
+- Develop a **cash flow risk scoring framework** using payment terms and payment behavior to assess customer overall risk to cash flow.
+- Incorporate a weighted scoring model on which 'best' customer profile to prioritize for growth.
 
-### B. Integrate Cash-Flow Risk & Credit Scoring
-- Analyze how customer payment terms and late payments, especially among high-revenue customers, impact PC's working capital and cash flow.
-- Develop a **credit scoring framework** using payment terms, transaction history, collections and receivables, and payment behavior to assess customer overall risk.
+### B. Accounts Receivable Analysis & Tax Adjustment Simulation
+- Conduct an in depth analysis on 2026 AR and late payments and it's impact on PC's working capital and cash flow.
 - Simulate tax adjustments on projected sales to assess their potential financial impact.
+
+### C. Dashnoard
 
 ### Expected Deliverables
 1. **Clean & transformed dataset** - Analysis-ready dataset with all modelled columns in CSV/Excel format
-2. **Live Analysis Report** - Summary of key findings on customer behaviour and their AR
+2. **Analysis Report** - Summary of key findings on customer profile and their AR
 3. **Interactive Dashboard** - For monitoring segmentation & performance metrics 
 4. **Project documentation & code** - Planning process & code outputs (jupyter notebooks, readme file)
 
 ## 🗂️ 2. Datasets
 
-The data is sourced from PromoCentral's **Odoo account**, which contains the company's sales, orders, customer, and financial records.
+The data is sourced from PromoCentral's **Odoo account**, which contains the company's sales, orders, customer, and invoice records.
 
 I used **Python and Odoo API** to pull and prepare the data, allowing me to retrieve updated records directly without having to repeatedly download files manually.
 
