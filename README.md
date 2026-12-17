@@ -123,7 +123,7 @@ Here are some of the key insights I found in the 2026 and what they reveal about
 
 ## 🧩 5. Building the Customer Segmentation Framework:
 
-To address this, I built a **customer segmentation framework** to help PC better understand its customers and identify which ones to action on.
+To help address casfhlow problems in the future, I built a **customer segmentation framework** to help PC better understand its customers and identify which ones to action on.
 
 The idea is to measure each customer's **'idealness' and 'riskiness'**, looking beyond revenue alone. A customer generating the most sales isn't necessarily the most ideal when payment terms and collection behavior are factored in.
 
