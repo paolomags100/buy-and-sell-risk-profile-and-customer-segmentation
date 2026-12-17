@@ -137,7 +137,7 @@ The idea is to measure each customer's **'idealness' and 'riskiness'**, looking 
 
 I determined the framework should be based on actual available data combining **3 overarching key dimensions**:
 
-![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/a110499b37eb84e265f0e5b55cbc178d4d83d0c9/charts/customer_segment_framework.png)
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/c89e28af7027e588ad557053cf3f44ade1df2a9c/charts/customer_segment_framework.png)
 
 1. **🚩 Cash Flow Risk** - How much does the customer impact cashflow? Factoring in features like payment terms, overdue AR & payment ratio
    
