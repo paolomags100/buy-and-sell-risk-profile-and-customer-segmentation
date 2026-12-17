@@ -31,7 +31,9 @@ Given these challenges, below are the primary objectives of this Data Science Pr
 - Conduct an in depth analysis on 2026 AR and late payments and it's impact on PC's working capital and cash flow.
 - Simulate tax adjustments on projected sales to assess their potential financial impact.
 
-### C. Dashnoard
+### C. Interactive Dashboard
+- Create a dashboard for Customer Segmentation - 
+- Create a dashboard for AR & Projected Tax
 
 ### Expected Deliverables
 1. **Clean & transformed dataset** - Analysis-ready dataset with all modelled columns in CSV/Excel format
@@ -77,25 +79,25 @@ The project follows a structured Data Science workflow:
 
 The goal isn't necessarily to solve PC's cash flow problem through data alone. It's to give the executive team a better view of the business, with useful metrics and practical tools to help them understand their customers, assess risks, and make more informed decisions.
 
-## 🔍 4. Preliminary Findings (EDA):
+## 🔍 4. Key Findings: Cashflow & AR Exposure Problem (EDA)
 
 ### 2026 Receivables Exposure: Where the Risk Lies
 
-I started by looking at Accounts Receivable (AR). For a buy-and-sell business, the company pays suppliers first before collecting from customers, so managing AR is important to keep cash flowing and operations running.
+I looked at Accounts Receivable (AR). For a buy-and-sell business, the company pays suppliers first before collecting from customers, so managing AR is important for cash flow and operations running.
 
-Here are some of the key insights I found in the 2026 data and what they reveal about the company's AR situation:
+Here are some of the key insights I found in the 2026 and what they reveal about the company's AR situation:
 - As of Dec 4, **27% of total AR issued in 2026 remains unpaid (₱34.2M), with 10% (₱12.9M) already overdue.** *(Figure A)*
 
-- **PC highlights prolonged periods of AR exposure of up to 7 months**. The trend shows that invoices issued at least six months ago remain unsettled (June–December). This also implies that overall cashflow exposure potentially extends further -- when accounting for AP lead time from purchase order date. *(Figure A)*
+- **PC's AR exposure extends up to 7 months, exceeding the expected 4 months assuming all customers pay on time.** Invoices issued as early as June remain unsettled as of December, with actual cash-flow exposure potentially extending further when accounting for AP lead time. *(Figure A)*
 
-*AR exposure - represents the period during in which how long the company's cash remains tied up in unpaid customer receivables. if the assumption is all customers pay on time the max expected exposure is 4 months*
+***AR exposure** - represents the period during in which how long the company's cash remains tied up in unpaid customer receivables.*
 
 #### Figure A
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/edebbff7f6ecad0c174cb18e26d6ee97bda9b9f3/charts/ar_2026.png)
   
 
-- **The long-term exposure is predominantly driven by extended payment terms (120 days), as well as 'unspecified' payment arrangements.** 120-day terms account for 16.1M (47%) of total unpaid AR, while 73% of unpaid AR under 'unspecified' payment terms is already overdue. *(Figure B & C)*
+- **Long-term AR exposure is largely driven by extended payment terms (120 days) and unspecified arrangements.** 120-day terms account for ₱16.1M (47%) of unpaid AR, while 73% of AR under unspecified terms is already overdue. *(Figures B & C)*
 
 #### Figure B & C
 
@@ -103,13 +105,13 @@ Here are some of the key insights I found in the 2026 data and what they reveal 
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/edebbff7f6ecad0c174cb18e26d6ee97bda9b9f3/charts/unpaid_ar_by_terms.png)
 
-- **While most overdue accounts fall within the 0–60-day aging bucket, some customers have significantly longer delays.** A few accounts exceed 180 days overdue, with one reaching 310 days. *(Figure D)*
+- **Most overdue accounts fall within the 0–60-day aging bucket**. However, some customers have significantly longer delays - with a few accounts exceeding 180 days overdue (highest was 310 days overdue). *(Figure D)*
 
 #### Figure D
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/edebbff7f6ecad0c174cb18e26d6ee97bda9b9f3/charts/ar_overdue_distribution.png)
 
-- **Furthermore, these unpaid and overdue AR is highly concentrated among a few customers.** Of the 60 customers with unpaid balances, the top 15 account for 83% of total unpaid AR. PMG, Mead, and Konica alone make up approximately 40%. This suggests that prioritizing collection follow-ups with these key accounts could significantly help reduce outstanding receivables exposure. *(Figures E & F)*
+- **Importantly, these unpaid and overdue AR is highly concentrated among a few customers.** Of the 60 customers with unpaid balances, the top 15 account for 83% of total unpaid AR. PMG, Mead, and Konica alone make up approximately 40%. This suggests that prioritizing collection follow-ups with these key accounts could significantly help reduce exposure. *(Figures E & F)*
 
 #### Figure E & F
 
@@ -121,10 +123,10 @@ Here are some of the key insights I found in the 2026 data and what they reveal 
 
 ## 🧩 5. Building the Customer Segmentation Framework:
 
-One of the main goals of this project is to build a complete customer segmentation framework based on the data that will help PC identify their ideal customers to target & prioritize.
+To address this, I built a **customer segmentation framework** to help PC better understand its customers and identify which ones to action on.
 
-An example 'type' of what an 'ideal' and 'seemingly ideal' customer are below:
- 
+The idea is to measure each customer's **'idealness' and 'riskiness'**, looking beyond revenue alone. A customer generating the most sales isn't necessarily the most ideal when payment terms and collection behavior are factored in.
+
 - **Ideal Customer: BDO Unibank *(rank 5 in sales)* -** Relatively short payment terms (30 days), pays on time, generates millions in revenue, and has been actively ordering throughout the year.
 - **Strong Revenue but Not Ideal: PMG Integrated *(rank 1 in sales)* -** Generates extremely high revenue and orders frequently, but poses a cash-flow risk due to long payment terms (120 days), with half of its invoices overdue.
 
@@ -133,24 +135,27 @@ An example 'type' of what an 'ideal' and 'seemingly ideal' customer are below:
 ### So how will I be building and approaching this framework?
 --- 
 
-To build the segmentation framework -- I determined should be based on ACTUAL data combining 3 overarching key dimensions to determine the 'idealness' of each customer. 
+I determined the framework should be based on actual available data combining **3 overarching key dimensions**:
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/a110499b37eb84e265f0e5b55cbc178d4d83d0c9/charts/customer_segment_framework.png)
 
-1. **Cash Flow Risk** - How much does the customer impact cashflow? Factoring in features like payment terms, overdue AR & payment ratio
+1. **🚩 Cash Flow Risk** - How much does the customer impact cashflow? Factoring in features like payment terms, overdue AR & payment ratio
    
-2. **Revenue Contribution** - How much revenue does the customer bring in? Factoring in lifetime revenue contribution in 2026
+2. **💰 Revenue Contribution** - How much revenue does the customer bring in? Factoring in lifetime revenue contribution in 2026
    
-3. **Purchasing Behaviour** - And How frequent does the customer purchase and how valuable are the orders? Factoring in months active, total orders, average order value and average basket size
+3. **🛒 Purchasing Behaviour** - And How frequent does the customer purchase and how valuable are the orders? Factoring in months active, total orders, average order value and average basket size
 
-Additionally, further datapoints will be calculated and added to provide other useful information such as ***Recency*** 
+Note: Further features will be calculated and added to provide other useful information such as ***Recency*** (How recent have they ordered?)
 
-- Recency To determine how recent they have ordered from PC. Data points like 'days since last purchase' and 'last 90 day orders' will provide further additional useful context
+I used a **rule-based segmentation** approach to classify customers based on thresholds from key business metrics. This is a simple yet practical way to classify customers based on actual business activity.
 
-The full datapoints I've calculated and added list will be shown somewhere on this document
+### Feature Engineering - What are the data points?
+----
+dasd
 
-Lasty, I used **rule-based segmentation** approach to classify customers based on thresholds from key business metrics. This is a simple yet practical way to classify customers based on actual business activity.
 
+
+---
 ### 1. Cash-Flow Risk Segmentation
 
 #### ***WORK IN PROGRESS***
@@ -158,42 +163,39 @@ Who pays on time? Evaluates payment terms, outstanding receivables, and payment 
 
 ### 2. Revenue Contribution Segmentation (Rule-Based)
 
-Next I created segments based on who has generated the most ACTUAL revenue(untaxed sales) for the company in 2026; and divided them into 3 simple groupings: Whales, Dolphins and Fish (with the help of Joey and Kim)
+Next, I created segments based on who generated the most ACTUAL revenue (untaxed sales) for the company in 2026, using the three existing groupings within the company: Whales, Dolphins, and Fish. This time, the segments are based on actual sales data.
 
-Using the pareto principle (20% of effort accounts for 80% of the results); 20% of the customers here should account for 80% of revenue. Below you can see the breakdown
+Using the **Pareto Principle (80/20 rule)**, I wanted to see if roughly 20% of PC's customers account for 80% of its total revenue. Below is the actual breakdown.
 
 **🐋 Whales (PHP 3M+ sales):** 5 customers who suprrisingly made up 55% of total untaxed sales
 
-**🐬 Dolphins (PHP 500K - 3M):** 22 customers who made up 31%
+**🐬 Dolphins (PHP 500K - 3M):** 22 customers made up 31%
 
-**🐟 Fish (> PHP 500K):** 113 customers who make up the remaining 14%
+**🐟 Fish (> PHP 500K):** 113 customers made up the remaining 14%
 
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/6e0516686ea4f60040233cd2fc6a256742456d40/charts/revenue_segment.png)
 
-Looking at the trend; it is obvious to see that the combined purchases of Whales & Dolphins easily make up atleast 70% of total sales in **most** months; especially during seasonalities of high orders. 
+**The business heavily dependent on retaining and servicing Whales & Dolphin accounts**
 
-**Meaning the business heavily dependent on retaining and servicing Whales & Dolphin accounts**
+Looking at the trend; it is obvious to see that the combined purchases of Whales & Dolphins easily make up atleast 70% of total sales in **most** months; especially during seasonalities of high orders. 
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/a21784bb21afdd5c6141c7acc4991fc702211a36/charts/revenue_by_month_segment.png)
 
 
-
-#### Sample Revenue Segments -- Top 10 Customers
-
-Below is showing how the segment is added on the data side by side the top 10 customers by sales. 
+#### Sample -- Top 10 Customers by Revenue
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/4ca60aa6c50b838c44beb18e93f9292d8f900710/charts/top_10_revenue.png)
 
 ### 3. Purchasing Behaviour Segmentation (Rule-Based)
 
-Lastly, I grouped segments based on purchasing behaviour to capture frequency, value per order and repeat purchasing
+Lastly, I grouped segments based on purchasing behaviour to capture repeat & first time purchasers, frequency and value per order:
 - months active purchasing
 - average order value
 - average basket size
 - first time buyer or repeat purchaser
 
-#### Here's how I set the behaviour criteria:
+#### Here's how I set the behaviour segment rules:
 
 | Segment | Criteria |
 |---|---|
