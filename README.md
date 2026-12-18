@@ -172,6 +172,9 @@ I assigned a 50/50 weight to both, as they equally contribute to cash flow expos
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/a14288cfc92bf5e5264b46986bae0d1892a8e6dc/charts/cashflow_risk_totalAR.png)
 
+**Random Sampling 10 Customers**
+
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/ef5fc9f26634aee0a3c20931fa0b071d5b4f46da/charts/cashflow_random_10.png)
 
 **Scoring Baselines**
 - **Payment Terms:** 30 days, as this is the most common specified payment term among customers.
@@ -202,23 +205,28 @@ Next, I created segments based on who generated the most ACTUAL revenue (untaxed
 
 I used the **Pareto Principle (80/20 rule)** as a reference, but applied business-defined revenue thresholds rather than a strict Pareto segmentation. The results showed a similar pattern: roughly **19% of PC's customers generate 86% of total untaxed sales**.
 
-**🐋 Whales (PHP 3M+ sales):** 5 customers who suprrisingly made up 55% of total untaxed sales
+**Results**
 
-**🐬 Dolphins (PHP 500K - 3M):** 22 customers made up 31%
+**Takeaway: The business is heavily dependent on retaining and servicing Whales & Dolphin accounts**
 
-**🐟 Fish (> PHP 500K):** 113 customers made up the remaining 14%
+**- 🐋 Whales (PHP 3M+ sales):** 5 customers who suprrisingly made up 55% of total untaxed sales
+
+**- 🐬 Dolphins (PHP 500K - 3M):** 22 customers made up 31%
+
+**- 🐟 Fish (> PHP 500K):** 113 customers made up the remaining 14%
+
+Looking at the 2026 trend; it is obvious to see that the combined purchases of Whales & Dolphins easily make up atleast 70% of total sales in **most** months; especially during seasonalities of high orders.
 
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/6e0516686ea4f60040233cd2fc6a256742456d40/charts/revenue_segment.png)
 
-**The business heavily dependent on retaining and servicing Whales & Dolphin accounts**
 
-Looking at the trend; it is obvious to see that the combined purchases of Whales & Dolphins easily make up atleast 70% of total sales in **most** months; especially during seasonalities of high orders. 
+ 
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/a21784bb21afdd5c6141c7acc4991fc702211a36/charts/revenue_by_month_segment.png)
 
 
-#### Sample -- Top 10 Customers by Revenue
+**Sample -- Top 10 Customers by Revenue**
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/4ca60aa6c50b838c44beb18e93f9292d8f900710/charts/top_10_revenue.png)
 
