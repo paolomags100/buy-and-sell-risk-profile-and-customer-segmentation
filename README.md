@@ -164,6 +164,10 @@ I assigned a 50/50 weight to both, as they equally contribute to cash flow expos
 
 **Results**
 
+- A bulk of PC's customers (42) are classified as very healthy to cash flow (short payment terms, low overdue)
+- 80 combined are Unsepcified payment terms and No Invoice, which needs to be specified properly to come up with the score
+
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/cf0ed65d2a82c6c9006b6c4ecae37cd86b00777e/charts/cashflow_risk_summary.png)
 
 **Scoring Baselines**
 - **Payment Terms:** 30 days, as this is the most common specified payment term among customers.
