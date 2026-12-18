@@ -243,7 +243,7 @@ Lastly, I grouped segments based on purchasing behaviour to capture repeat & fir
 
 **Results**
 
-![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/0dcbd9a6c92cfa84f9f64982a064f5e434c30812/charts/loyalty_segment_profile.png)
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/0d8e756f50e34c5d463536776123b7ba6953569b/charts/loyalty_scatter.png)
 
 **Opportunity to Grow These Types:**
 
