@@ -145,7 +145,7 @@ I determined the framework should be based on actual available data combining **
    
 3. **🛒 Purchasing Behaviour** - And How frequent does the customer purchase and how valuable are the orders? Factoring in months active, total orders, average order value and average basket size
 
-Note: Further features will be calculated and added to provide other useful information such as ***Recency*** (How recent have they ordered?)
+Note: Further features were also added to the data to provide other useful information such as ***Recency*** (How recent have they ordered?) but not part of the framework.
 
 I used a **rule-based segmentation** approach to classify customers based on thresholds from key business metrics. This is a simple yet practical way to classify customers based on actual business activity.
 
@@ -158,14 +158,41 @@ dasd
 ---
 ### 1. Cash-Flow Risk Segmentation
 
-#### ***WORK IN PROGRESS***
-Who pays on time? Evaluates payment terms, outstanding receivables, and payment behavior to understand the cash-flow implications of each customer.
+First, I evaluated the features that best capture cash flow exposure and identified two main drivers: **payment terms** and **% overdue AR**. 
+
+I assigned a 50/50 weight to both, as they equally contribute to cash flow exposure.
+
+**Results**
+
+
+**Scoring Baselines**
+- **Payment Terms:** 30 days, as this is the most common specified payment term among customers.
+- **Overdue AR:** 0%, as the median customer has no overdue AR.
+
+**Scoring Methodology**
+
+- **Payment Terms (50%):** Scores range from 0 (COD) to 100 (120 days), with higher scores assigned to longer payment terms.
+- **Overdue AR (50%):** Scores range from 0 (0–20% overdue) to 100 (81–100% overdue), with higher scores assigned to greater overdue exposure.
+- **Final Cash Flow Risk Score:** Calculated by combining the weighted scores of both features (50% each).
+
+**Classification Thresholds**
+
+**How I fine-tuned the thresholds:** I experimented with different cutoffs and reviewed customer classifications to make sure the risk segments reflected their actual cash flow exposure. For example, I wanted Konica, which has 120-day payment terms but less than 1% overdue AR, to be classified as Low Risk rather than Healthy.
+
+| Risk Segment | Cash Flow Risk Score | Definition |
+|---|---:|---|
+| Very Healthy | 0–20 | Short payment terms and low overdue AR |
+| Healthy | 21–40 | Moderate payment terms and manageable overdue AR |
+| Low Risk | 41–60 | Long payment terms or high overdue AR |
+| High Risk | 61–100 | Long payment terms and high overdue AR |
+
+
 
 ### 2. Revenue Contribution Segmentation (Rule-Based)
 
 Next, I created segments based on who generated the most ACTUAL revenue (untaxed sales) for the company in 2026, using the three existing groupings within the company: Whales, Dolphins, and Fish. This time, the segments are based on actual sales data.
 
-Using the **Pareto Principle (80/20 rule)**, I wanted to see if roughly 20% of PC's customers account for 80% of its total revenue. Below is the actual breakdown.
+I used the **Pareto Principle (80/20 rule)** as a reference, but applied business-defined revenue thresholds rather than a strict Pareto segmentation. The results showed a similar pattern: roughly **19% of PC's customers generate 86% of total untaxed sales**.
 
 **🐋 Whales (PHP 3M+ sales):** 5 customers who suprrisingly made up 55% of total untaxed sales
 
@@ -203,7 +230,7 @@ Lastly, I grouped segments based on purchasing behaviour to capture repeat & fir
 | High-Value First-Time | 1 order; meets **high-value criteria**|
 | Developing Mid-Value | ≥ 2 orders; does not meet **high-value criteria** |
 | Developing High-Value | ≥ 2 orders; meets **high-value criteria** |
-| Established Bulk |  meets both **established** and **high-value criteria** |
+| Established Bulk |  meets **established criteria** |
 
 **Thresholds:**
 - **High-Value:** AOV ≥ ₱150K OR average basket size ≥ 1,000 units.
