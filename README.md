@@ -2,38 +2,38 @@
 
 ## 📌 About This Project
 
-This project is using an applied Data Science workflow and techniques to an actual business
+An applied Data Science project using PromoCentral's actual business data to generate insights and support better business decisions.
 
-I'll be working with PromoCentral's business data to explore its sales, customers, transactions, and financial records. The goal is to understand how the business operates, uncover useful insights, and identify opportunities where data can help improve decision-making.
+PromoCentral is a buy-and-sell company specializing in corporate gifts and promotional products.
 
-Ultimately, I want to turn the data into something practical that can help PromoCentral better understand its customers, manage credit and cash flow for negotiation planning.
+The project focuses on applying **Data Science techniques and domain knowledge** to uncover customer insights, assess payment behavior, and improve cash flow management to support better business decisions.
 
-## 🎯 1. Primary Objectives
+## 💼 1. Business Problem
 
-PromoCentral is a buy-and-sell company specializing in corporate gifts and promotional products. 
+PromoCentral has faced cash flow challenges from the post-pandemic period through 2026, largely due to large customer orders with payment terms of up to 120 days. The gap between paying suppliers and collecting from customers creates liquidity constraints and reliance on interest-bearing loans.
 
-The company has been facing cash flow challenges, often receiving large purchase orders from high-profile clients with payment terms of up to 120 days. This creates a gap between paying suppliers and collecting from customers, leaving the company with limited liquid capital and forcing it to rely on loans that incur additional interest costs.
+The company needs better visibility into customer value, payment behavior, and financial risk to manage receivables and working capital more effectively.
 
-This also highlights the need for better visibility into customer potential & payment behavior, helping PromoCentral identify which companies are valuable, reliable and which pose greater financial risk. 
+## 🎯 2. Primary Objectives
 
-With better **customer profiling** and **forecasting** the company can work to navigate through their customers better to manage its working capital, and prepare for periods of high demand, especially during the periods of high orders.
+With better **customer profile-based action recommendations** and **credit limit recommendations**, PromoCentral can make more informed customer decisions, manage working capital, and prepare for periods of high demand.
 
-Given these challenges, below are the primary objectives of this Data Science Project
+Given these challenges, the project focuses on the following primary objectives:
 
 ### 🎯 Key Objectives of the Data Science Project:
 
-### A. Build a Customer Segmentation Framework & Scoring Model (Profiling)
+### A. Customer Segmentation Framework & Profiling Model
 - Build and provide insights into PC's customer base through 3 main dimensions: cash-flow risk, revenue contribution & purchasing behavior. And Apply **rule-based segmentation** to identify the ideal customers
 - Develop a **cash flow risk scoring framework** using payment terms and payment behavior to assess customer overall risk to cash flow.
 - Incorporate a weighted scoring model on which 'best' customer profile to prioritize for growth.
 
-### B. Accounts Receivable Analysis & Tax Adjustment Simulation
+### B. Accounts Receivable Analysis & Credit Limit Recommendations
 - Conduct an in depth analysis on 2026 AR and late payments and it's impact on PC's working capital and cash flow.
 - Simulate tax adjustments on projected sales to assess their potential financial impact.
 
-### C. Interactive Dashboard
-- Create a dashboard for Customer Segmentation - 
-- Create a dashboard for AR & Projected Tax
+### C. Interactive Business Intelligence Dashboard
+- Develop an interactive **Customer Segmentation Dashboard** to explore customer profiles, risk scores, and recommended actions.
+- Develop an interactive **AR & Tax Projection Dashboard** to monitor receivables, payment behavior, and projected tax impact.
 
 ### Expected Deliverables
 1. **Clean & transformed dataset** - Analysis-ready dataset with all modelled columns in CSV/Excel format
@@ -41,7 +41,7 @@ Given these challenges, below are the primary objectives of this Data Science Pr
 3. **Interactive Dashboard** - For monitoring segmentation & performance metrics 
 4. **Project documentation & code** - Planning process & code outputs (jupyter notebooks, readme file)
 
-## 🗂️ 2. Datasets
+## 🗂️ 3. Datasets
 
 The data is sourced from PromoCentral's **Odoo account**, which contains the company's sales, orders, customer, and invoice records.
 
@@ -59,7 +59,7 @@ The following datasets were extracted:
 | Invoices & AR   | Contains PromoCentral's invoice records, payment due dates, and outstanding balances, with one record per invoice, covering *January 1, 2025 to present*.        |
 
 
-## ⚙️ 3. Methodology
+## ⚙️ 4. Methodology
 
 With PC having recently adopted Odoo in late 2025, I saw an opportunity to make better use of the data already available in the business.
 
@@ -79,7 +79,7 @@ The project follows a structured Data Science workflow:
 
 The goal isn't necessarily to solve PC's cash flow problem through data alone. It's to give the executive team a better view of the business, with useful metrics and practical tools to help them understand their customers, assess risks, and make more informed decisions.
 
-## 🔍 4. Key Findings: Cashflow & AR Exposure Problem (EDA)
+## 🔍 5. Key Findings: Cashflow & AR Exposure Problem (EDA)
 
 ### 2026 Receivables Exposure: Where the Risk Lies
 
@@ -121,7 +121,7 @@ Here are some of the key insights I found in the 2026 and what they reveal about
   
 
 
-## 🧩 5. Building the Customer Segmentation Framework:
+## 🧩 6. Building the Customer Segmentation Framework:
 
 To help address casfhlow problems in the future, I built a **customer segmentation framework** to help PC better understand its customers and identify which ones to action on.
 
@@ -147,7 +147,10 @@ I determined the framework should be based on actual available data combining **
 
 Note: Further features were also added to the data to provide other useful information such as ***Recency*** (How recent have they ordered?) but not part of the framework.
 
-I used a **rule-based segmentation** approach to classify customers based on thresholds from key business metrics. This is a simple yet practical way to classify customers based on actual business activity.
+I used a **rule-based segmentation** approach to classify customers based on thresholds from key business metrics because:
+
+1. It is a simple and interpretable way to classify customers based on actual business activity.
+2. The sample size is relatively small (fewer than 200 customers), making rule-based segmentation more practical than applying complex clustering or machine learning models.
 
 ### Feature Engineering - What are the data points?
 ----
@@ -238,7 +241,25 @@ Lastly, I grouped segments based on purchasing behaviour to capture repeat & fir
 - average basket size
 - first time buyer or repeat purchaser
 
-#### Here's how I set the behaviour segment rules:
+**Results**
+
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/0dcbd9a6c92cfa84f9f64982a064f5e434c30812/charts/loyalty_segment_profile.png)
+
+**Opportunity to Grow These Types:**
+
+There's Opportunity Found to Grow these customers
+
+**1. Developing High Value** - make up 38% of total sales spread across only 22 customers
+
+**2. Developing Mid Value** - make up 7% of total spread across 31 customers
+
+**3. High Value First Timers** - make up 7% of total sales spread across 24 customers
+
+
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/0dcbd9a6c92cfa84f9f64982a064f5e434c30812/charts/loyalty_segment.png)
+
+
+**Segmentation Methodology**:
 
 | Segment | Criteria |
 |---|---|
@@ -253,25 +274,9 @@ Lastly, I grouped segments based on purchasing behaviour to capture repeat & fir
 - **Established:** > 10 orders and > 5 months active.
 - **Developing:** ≥ 2 orders but does not meet established criteria.
 
-#### Segmentation Results
-
-![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/0dcbd9a6c92cfa84f9f64982a064f5e434c30812/charts/loyalty_segment_profile.png)
-
-#### Opportunity to Grow These Types:
-
-There's Opportunity Found to Grow these customers
-
-**1. Developing High Value** - make up 38% of total sales spread across only 22 customers
-
-**2. Developing Mid Value** - make up 7% of total spread across 31 customers
-
-**3. High Value First Timers** - make up 7% of total sales spread across 24 customers
 
 
-![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/0dcbd9a6c92cfa84f9f64982a064f5e434c30812/charts/loyalty_segment.png)
-
-
-## 🤖 5. Combining Everything into a Prioritization Scoring Model
+## 🤖 7. Interactive Dashboard – Integrating Customer Profiles with a Prioritization Scoring Model
 
 Here I will model out a score combining these 3 segments; each with different weights based on importance
 
