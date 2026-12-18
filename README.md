@@ -165,9 +165,13 @@ I assigned a 50/50 weight to both, as they equally contribute to cash flow expos
 **Results**
 
 - A bulk of PC's customers (42) are classified as very healthy to cash flow (short payment terms, low overdue)
+- Although only 13 customers are classified as High Risk, they account for ₱41.5M in total AR. **Proactive collection management is recommended to minimize cash flow exposure.**
 - 80 combined are Unsepcified payment terms and No Invoice, which needs to be specified properly to come up with the score
-
+  
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/cf0ed65d2a82c6c9006b6c4ecae37cd86b00777e/charts/cashflow_risk_summary.png)
+
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/a14288cfc92bf5e5264b46986bae0d1892a8e6dc/charts/cashflow_risk_totalAR.png)
+
 
 **Scoring Baselines**
 - **Payment Terms:** 30 days, as this is the most common specified payment term among customers.
