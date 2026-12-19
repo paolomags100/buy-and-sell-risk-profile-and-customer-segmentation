@@ -276,6 +276,51 @@ There's Opportunity Found to Grow these customers
 
 
 
+## 🚀 7. Plan of Action
+
+### 🔑  What I found (Key Insights) - AR & Revenue
+**There is a cash flow dilemma, largely concentrated among a few customers**
+- 27% of total AR remains unpaid (P34.2M)m with 10% being overdue. That has created up to 7 months of AR Exposure -- creating conflict in cashflow
+- AR Exposure is concentrated on a few very high value customers (Whales + Dolphins)
+  - The top 15 accounts by overdue AR already make up 90% of Overdues (11.7M)
+  - Among the top 15 accounts, most invoices (68) have aged within 1-60 days with a median age of 23 days. Immediate collection is required
+
+**There is a big opportunity to grow existing customers and convert first-time buyers into repeat buyers for 2027.**
+- Out of 152 purchasing customers, 84 (55%) represent opportunities for growth based on their purchasing behavior.
+- 60 fall under Developing segments, accounting for **XX% of total sales**.
+- 24 are High-Value First-Time Buyers, accounting for **XX% of total sales**.
+
+**There is an opportunity to grow on healthier revenue customer profiles & manage riskier ones**
+- Most PC customers (53) fall under Very Healthy and Healthy segments (short payment terms and/or low to no overdue balances), presenting an opportunity to strengthen existing relationships.
+- However, just 20 Low and High Risk customers account for **55.6% of total AR (₱74.4M)**, making their closer monitoring and management a greater immediate priority heading into 2027.
+
+
+
+### 💡 What I Recommend (Priorities)
+Protect Cash Flow -> Unlock Customer Growth -> Refocus Attention to Customer Portfolio Quality
+
+**1. Immediate Action – Resolve Cash Flow ASAP**
+- Have **Finance prioritize collections** from the top 15 customers, which account for 90% of total overdue AR.
+- Have **Finance and AEs coordinate on early collection efforts** to prevent invoices from progressing into older aging buckets.
+
+
+**2. Operational Improvement - Reprioritize Customer Growth**
+- Have **AEs review customer profiles** before acting on upcoming quotations.
+- Reprioritize AE efforts beyond revenue alone by balancing:
+  - **Growth:** Develop customers with high order frequency and/or average order values, and convert High-Value First-Time Buyers into repeat customers.
+  - **Customer health:** Strengthen relationships with Very Healthy and Healthy customers while monitoring riskier accounts.
+  - **Revenue retention:** Retain Established Bulk customers and strengthen their relationships.
+- Have **AEs monitor customer recency** to identify declining purchasing activity and re-engagement opportunities.
+
+
+**3. Strategic Improvement – Improve Customer Portfolio Management**
+- Have **Finance establish customer-specific credit limits**, particularly for larger and riskier accounts (Whales and Dolphins).
+- Have **Finance review extended payment terms**, especially 120-day arrangements, to reduce prolonged AR exposure and protect working capital.pop
+
+### 🛠️ What I built (Analytical Tools)
+- Cleaned & Transformed Dataset with indicators
+- Interactive Dashboard to monitor your initiatives
+
 ## 🤖 7. Interactive Dashboard – Integrating Customer Profiles with a Prioritization Scoring Model
 
 Here I will model out a score combining these 3 segments; each with different weights based on importance
