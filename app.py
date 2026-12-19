@@ -47,19 +47,18 @@ st.markdown("""
         font-size: 0.82rem !important;
     }
 
-    /* Topline metric cards */
     div[data-testid="stHorizontalBlock"] {
         gap: 0.5rem !important;
     }
 
     div[data-testid="stMetric"] {
-        padding: 10px 12px;
+        padding: 12px 14px;
         border: 1px solid rgba(128,128,128,0.2);
         border-radius: 7px;
     }
 
     div[data-testid="stMetricLabel"] {
-        font-size: 0.85rem !important;
+        font-size: 0.9rem !important;
     }
 
     div[data-testid="stMetricValue"] {
@@ -71,7 +70,6 @@ st.markdown("""
         gap: 0.6rem;
     }
 
-    /* Sidebar fonts */
     [data-testid="stSidebar"] {
         font-size: 0.75rem !important;
     }
@@ -109,10 +107,7 @@ st.markdown("""
 col1, col2 = st.columns([1.3, 5], vertical_alignment="center")
 
 with col1:
-    st.image(
-        "promo_central_logo.webp",
-        width=220
-    )
+    st.image("promo_central_logo.webp", width=220)
 
 with col2:
     st.markdown(
@@ -277,232 +272,271 @@ if "profile_grade" in df.columns:
 
 
 # --------------------------------------------------
-# 1. BUSINESS PERFORMANCE
+# DASHBOARD TABS
 # --------------------------------------------------
 
-st.subheader("Business Performance")
+tab1, tab2 = st.tabs([
+    "Customer Portfolio",
+    "Accounts Receivable"
+])
 
-col1, col2, col3 = st.columns(3, gap="small")
 
-col1.metric(
-    "Total Customers",
-    f"{len(df):,}"
-)
+# ==================================================
+# TAB 1: CUSTOMER PORTFOLIO
+# ==================================================
 
-if "total_sales" in df.columns:
+with tab1:
+
+    # ----------------------------------------------
+    # 1. BUSINESS PERFORMANCE
+    # ----------------------------------------------
+
+    st.subheader("Business Performance")
+
+    col1, col2, col3 = st.columns(3, gap="small")
+
+    col1.metric(
+        "Total Customers",
+        f"{len(df):,}"
+    )
+
+    if "total_sales" in df.columns:
+        col2.metric(
+            "Total Sales",
+            f"₱{df['total_sales'].sum():,.2f}"
+        )
+
+    if "amount_overdue" in df.columns:
+        col3.metric(
+            "Total Overdue AR",
+            f"₱{df['amount_overdue'].sum():,.2f}"
+        )
+
+    st.divider()
+
+
+    # ----------------------------------------------
+    # 2. CUSTOMER PORTFOLIO OVERVIEW
+    # ----------------------------------------------
+
+    st.subheader("Customer Portfolio Overview")
+
+    overall_profile_score = df["profile_score"].mean()
+    cashflow_score = df["cashflow_risk_scores"].mean()
+    revenue_score = df["revenue_scores"].mean()
+    loyalty_score = df["loyalty_scores"].mean()
+
+
+    def assign_grade(score):
+
+        if pd.isna(score):
+            return "Ungraded"
+        elif score >= 90:
+            return "A - Ideal"
+        elif score >= 70:
+            return "B - Develop"
+        elif score >= 50:
+            return "C - Needs Attention"
+        else:
+            return "D - Unhealthy"
+
+
+    overall_profile_grade = assign_grade(overall_profile_score)
+
+    col1, col2 = st.columns(2, gap="small")
+
+    col1.metric(
+        "Overall Profile Score",
+        f"{overall_profile_score:.2f}"
+        if pd.notna(overall_profile_score) else "N/A"
+    )
+
     col2.metric(
-        "Total Sales",
-        f"₱{df['total_sales'].sum():,.2f}"
+        "Overall Profile Grade",
+        overall_profile_grade
     )
 
-if "amount_overdue" in df.columns:
+    col1, col2, col3 = st.columns(3, gap="small")
+
+    col1.metric(
+        "Cash Flow Risk Score",
+        f"{cashflow_score:.2f}"
+        if pd.notna(cashflow_score) else "N/A"
+    )
+
+    col2.metric(
+        "Revenue Score",
+        f"{revenue_score:.2f}"
+        if pd.notna(revenue_score) else "N/A"
+    )
+
     col3.metric(
-        "Total Overdue AR",
-        f"₱{df['amount_overdue'].sum():,.2f}"
+        "Loyalty Score",
+        f"{loyalty_score:.2f}"
+        if pd.notna(loyalty_score) else "N/A"
+    )
+
+    st.divider()
+
+
+    # ----------------------------------------------
+    # 3. CUSTOMER PROFILE TABLE
+    # ----------------------------------------------
+
+    st.subheader("Complete Customer Profile")
+
+    st.caption(
+        f"Showing {len(df):,} customers and {len(df.columns):,} columns"
     )
 
 
-st.divider()
+    # Column formatting
+    column_config = {}
 
-
-# --------------------------------------------------
-# 2. CUSTOMER PORTFOLIO OVERVIEW
-# --------------------------------------------------
-
-st.subheader("Customer Portfolio Overview")
-
-
-# Calculate average scores
-overall_profile_score = df["profile_score"].mean()
-cashflow_score = df["cashflow_risk_scores"].mean()
-revenue_score = df["revenue_scores"].mean()
-loyalty_score = df["loyalty_scores"].mean()
-
-
-# Determine overall profile grade
-def assign_grade(score):
-
-    if pd.isna(score):
-        return "Ungraded"
-    elif score >= 90:
-        return "A - Ideal"
-    elif score >= 70:
-        return "B - Develop"
-    elif score >= 50:
-        return "C - Needs Attention"
-    else:
-        return "D - Unhealthy"
-
-
-overall_profile_grade = assign_grade(overall_profile_score)
-
-
-# Overall profile metrics
-col1, col2 = st.columns(2, gap="small")
-
-col1.metric(
-    "Overall Profile Score",
-    f"{overall_profile_score:.2f}"
-    if pd.notna(overall_profile_score) else "N/A"
-)
-
-col2.metric(
-    "Overall Profile Grade",
-    overall_profile_grade
-)
-
-
-# Component scores
-col1, col2, col3 = st.columns(3, gap="small")
-
-col1.metric(
-    "Cash Flow Risk Score",
-    f"{cashflow_score:.2f}"
-    if pd.notna(cashflow_score) else "N/A"
-)
-
-col2.metric(
-    "Revenue Score",
-    f"{revenue_score:.2f}"
-    if pd.notna(revenue_score) else "N/A"
-)
-
-col3.metric(
-    "Loyalty Score",
-    f"{loyalty_score:.2f}"
-    if pd.notna(loyalty_score) else "N/A"
-)
-
-
-st.divider()
-
-
-# --------------------------------------------------
-# 3. CUSTOMER PROFILE TABLE
-# --------------------------------------------------
-
-st.subheader("Complete Customer Profile")
-
-st.caption(
-    f"Showing {len(df):,} customers and {len(df.columns):,} columns"
-)
-
-
-# --------------------------------------------------
-# COLUMN FORMATTING
-# --------------------------------------------------
-
-column_config = {}
-
-# All numeric columns: exactly 2 decimal places
-for col in df.select_dtypes(include="number").columns:
-
-    column_config[col] = st.column_config.NumberColumn(
-        col,
-        format="%,.2f"
-    )
-
-
-# Sales rank: keep as whole number
-if "sales_rank" in df.columns:
-
-    column_config["sales_rank"] = st.column_config.NumberColumn(
-        "Sales Rank",
-        format="%d"
-    )
-
-
-# Philippine Peso formatting
-currency_columns = [
-    "total_untaxed_sales",
-    "total_sales",
-    "total_taxed_sales",
-    "ar_amount",
-    "ar_tax",
-    "ar_untaxed",
-    "paid_ar",
-    "unpaid_ar",
-    "amount_overdue",
-    "avg_order_value"
-]
-
-for col in currency_columns:
-
-    if col in df.columns:
+    for col in df.select_dtypes(include="number").columns:
 
         column_config[col] = st.column_config.NumberColumn(
             col,
-            format="₱%,.2f"
+            format="%,.2f"
         )
 
 
-# --------------------------------------------------
-# CASH FLOW RISK COLORS
-# --------------------------------------------------
+    # Sales rank: whole number
+    if "sales_rank" in df.columns:
 
-risk_colors = {
-    "Very Healthy": "#006400",
-    "Healthy": "#90EE90",
-    "Low Risk": "#FFFFE0",
-    "High Risk": "#FF0000"
-}
+        column_config["sales_rank"] = st.column_config.NumberColumn(
+            "Sales Rank",
+            format="%d"
+        )
 
 
-def color_cashflow_risk(value):
+    # Currency formatting
+    currency_columns = [
+        "total_untaxed_sales",
+        "total_sales",
+        "total_taxed_sales",
+        "ar_amount",
+        "ar_tax",
+        "ar_untaxed",
+        "paid_ar",
+        "unpaid_ar",
+        "amount_overdue",
+        "avg_order_value"
+    ]
 
-    color = risk_colors.get(str(value), "white")
+    for col in currency_columns:
 
-    text_color = (
-        "white"
-        if str(value) in ["Very Healthy", "High Risk"]
-        else "black"
+        if col in df.columns:
+
+            column_config[col] = st.column_config.NumberColumn(
+                col,
+                format="₱%,.2f"
+            )
+
+
+    # Cash flow risk colors
+    risk_colors = {
+        "Very Healthy": "#006400",
+        "Healthy": "#90EE90",
+        "Low Risk": "#FFFFE0",
+        "High Risk": "#FF0000"
+    }
+
+
+    def color_cashflow_risk(value):
+
+        color = risk_colors.get(str(value), "white")
+
+        text_color = (
+            "white"
+            if str(value) in ["Very Healthy", "High Risk"]
+            else "black"
+        )
+
+        return (
+            f"background-color: {color}; "
+            f"color: {text_color}; "
+            f"font-weight: bold"
+        )
+
+
+    if "cashflow_risk_segment" in df.columns:
+
+        styled_df = df.style.map(
+            color_cashflow_risk,
+            subset=["cashflow_risk_segment"]
+        )
+
+    else:
+        styled_df = df
+
+
+    st.dataframe(
+        styled_df,
+        column_config=column_config,
+        use_container_width=True,
+        hide_index=True,
+        height=600
     )
 
-    return (
-        f"background-color: {color}; "
-        f"color: {text_color}; "
-        f"font-weight: bold"
+
+    # Download filtered data
+    csv = df.to_csv(index=False).encode("utf-8")
+
+    st.download_button(
+        label="Download Customer Data (CSV)",
+        data=csv,
+        file_name="promocentral_customer_profiles.csv",
+        mime="text/csv"
     )
 
 
-# Apply risk colors
-if "cashflow_risk_segment" in df.columns:
+# ==================================================
+# TAB 2: ACCOUNTS RECEIVABLE
+# ==================================================
 
-    styled_df = df.style.map(
-        color_cashflow_risk,
-        subset=["cashflow_risk_segment"]
+with tab2:
+
+    st.subheader("Accounts Receivable Overview")
+
+    # Calculate AR totals
+    total_ar = df["ar_amount"].sum()
+    unpaid_ar = df["unpaid_ar"].sum()
+    paid_ar = df["paid_ar"].sum()
+    total_overdue = df["amount_overdue"].sum()
+
+    # Calculate percentages relative to total AR
+    if total_ar != 0:
+        unpaid_pct = (unpaid_ar / total_ar) * 100
+        paid_pct = (paid_ar / total_ar) * 100
+        overdue_pct = (total_overdue / total_ar) * 100
+    else:
+        unpaid_pct = 0
+        paid_pct = 0
+        overdue_pct = 0
+
+    # Four topline AR cards
+    col1, col2, col3, col4 = st.columns(4, gap="small")
+
+    col1.metric(
+        "Total AR",
+        f"₱{total_ar:,.2f}"
     )
 
-else:
+    col2.metric(
+        "Unpaid AR",
+        f"₱{unpaid_ar:,.2f} ({unpaid_pct:.1f}%)"
+    )
 
-    styled_df = df
+    col3.metric(
+        "Paid AR",
+        f"₱{paid_ar:,.2f} ({paid_pct:.1f}%)"
+    )
 
-
-# --------------------------------------------------
-# DISPLAY TABLE
-# --------------------------------------------------
-
-st.dataframe(
-    styled_df,
-    column_config=column_config,
-    use_container_width=True,
-    hide_index=True,
-    height=600
-)
-
-
-# --------------------------------------------------
-# DOWNLOAD FILTERED DATA
-# --------------------------------------------------
-
-csv = df.to_csv(index=False).encode("utf-8")
-
-st.download_button(
-    label="Download Customer Data (CSV)",
-    data=csv,
-    file_name="promocentral_customer_profiles.csv",
-    mime="text/csv"
-)
+    col4.metric(
+        "Total Overdue",
+        f"₱{total_overdue:,.2f} ({overdue_pct:.1f}%)"
+    )
 
 
 # --------------------------------------------------
