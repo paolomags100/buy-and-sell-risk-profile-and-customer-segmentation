@@ -284,12 +284,15 @@ There's Opportunity Found to Grow these customers
 **There is a cash flow dilemma, largely concentrated among a few customers**
 - 25% of total AR remains unpaid (P34.2M) with 9.5% being overdue (13M). That has created up to 7 months of AR Exposure -- creating conflict in cashflow wherein 7 months of unpaid AR remains tied to buyers
 
-![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/1c854264610b79ad6c155b61827a57ad267e8cf0/charts/ar_2026.png)
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/5072b05075621e907927e8abea13ad0297007967/charts/2026_AR_table.png)
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/1c854264610b79ad6c155b61827a57ad267e8cf0/charts/ar_2026.png)
+
 - AR Exposure is concentrated on a few very high value customers (Whales + Dolphins)
-  - The top 15 accounts by overdue AR already make up 90% of Overdues (11.7M)
-  - Among the top 15 accounts, most invoices (68) have aged within 1-60 days with a median age of 23 days. Immediate collection is required
+  - Among 34 customers with overdue AR's - the top 15 accounts by overdue AR already account for 90% of Overdues (11.7M)
+  ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/5072b05075621e907927e8abea13ad0297007967/charts/overdue_ar_top15.png)
+
+  - Among the top 15 accounts, most invoices (39) have aged within 1-60 days with a median age of 20 days. Immediate collection is required
 
 !(image_alt)[]
 
