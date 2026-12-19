@@ -297,8 +297,8 @@ There's Opportunity Found to Grow these customers
 
 **There is a big opportunity to grow existing customers and convert first-time buyers into repeat buyers for 2027.**
 - Out of 152 purchasing customers, 84 (55%) represent opportunities for growth based on their purchasing behavior.
-- 60 fall under `Developing segments` (repeat purchasers but not yet consistently), accounting for **45 % of total untaxed sales**.
-- 24 are `High-Value First-Time Buyers` (average order value > 150K), accounting for **7 % of total untaxed sales**.
+- 60 fall under `Developing segments` (repeat purchasers but frequent enough to be established), accounting for **45 % of total untaxed sales**.
+- While 24 are considered `High-Value First-Time Buyers` (average order value > 150K), accounting for **7 % of total untaxed sales**.
 
 ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/fd1c25fa19d1b999a4fdf58be7728c4372463de9/charts/loyalty_scatter.png)
 
@@ -312,14 +312,14 @@ There's Opportunity Found to Grow these customers
 
 ## 💡 What I Recommend (Priorities)
 ---
-Protect Cash Flow -> Unlock Customer Growth -> Refocus Attention to Customer Portfolio Quality
+**Strategy:** Protect Cash Flow -> Tap Growth Potential -> Refocus Attention to Payment Quality
 
 **1. Immediate Action – Resolve Cash Flow ASAP**
 - Have **Finance prioritize collections** from the top 15 customers, which account for 90% of total overdue AR.
 - Have **Finance and AEs coordinate on early collection efforts** to prevent invoices from progressing into older aging buckets.
 
 
-**2. Operational Improvement - Reprioritize Customer Growth**
+**2. Operational Improvement - Focus on your Growth Potential & Ideal Customers**
 - Have **AEs review customer profiles** before acting on upcoming quotations.
 - Reprioritize AE efforts beyond revenue alone by balancing:
   - **Growth:** Develop customers with high order frequency and/or average order values, and convert High-Value First-Time Buyers into repeat customers.
@@ -329,8 +329,8 @@ Protect Cash Flow -> Unlock Customer Growth -> Refocus Attention to Customer Por
 
 
 **3. Strategic Improvement – Improve Customer Portfolio Management**
-- Have **Finance establish customer-specific credit limits**, particularly for larger and riskier accounts (Whales and Dolphins).
-- Have **Finance review extended payment terms**, especially 120-day arrangements, to reduce prolonged AR exposure and protect working capital.pop
+- **Work with Finance to establish customer-specific credit limits**, particularly for larger and riskier accounts (Whales and Dolphins).
+- **Work with Finance to review extended payment terms**, especially 120-day arrangements, to reduce prolonged AR exposure and protect working capital.pop
 
 ## 🛠️ What I built (Analytical Tools)
 ----
