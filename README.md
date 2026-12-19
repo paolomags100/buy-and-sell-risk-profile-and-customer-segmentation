@@ -278,12 +278,20 @@ There's Opportunity Found to Grow these customers
 
 ## 🚀 7. Plan of Action
 
-### 🔑  What I found (Key Insights) - AR & Revenue
+## 🔑  What I found (Key Insights) - AR & Revenue
+----
+
 **There is a cash flow dilemma, largely concentrated among a few customers**
-- 27% of total AR remains unpaid (P34.2M)m with 10% being overdue. That has created up to 7 months of AR Exposure -- creating conflict in cashflow
+- 25% of total AR remains unpaid (P34.2M) with 9.5% being overdue (13M). That has created up to 7 months of AR Exposure -- creating conflict in cashflow wherein 7 months of unpaid AR remains tied to buyers
+
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/1c854264610b79ad6c155b61827a57ad267e8cf0/charts/ar_2026.png)
+
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/1c854264610b79ad6c155b61827a57ad267e8cf0/charts/ar_2026.png)
 - AR Exposure is concentrated on a few very high value customers (Whales + Dolphins)
   - The top 15 accounts by overdue AR already make up 90% of Overdues (11.7M)
   - Among the top 15 accounts, most invoices (68) have aged within 1-60 days with a median age of 23 days. Immediate collection is required
+
+!(image_alt)[]
 
 **There is a big opportunity to grow existing customers and convert first-time buyers into repeat buyers for 2027.**
 - Out of 152 purchasing customers, 84 (55%) represent opportunities for growth based on their purchasing behavior.
@@ -296,7 +304,8 @@ There's Opportunity Found to Grow these customers
 
 
 
-### 💡 What I Recommend (Priorities)
+## 💡 What I Recommend (Priorities)
+---
 Protect Cash Flow -> Unlock Customer Growth -> Refocus Attention to Customer Portfolio Quality
 
 **1. Immediate Action – Resolve Cash Flow ASAP**
@@ -317,7 +326,8 @@ Protect Cash Flow -> Unlock Customer Growth -> Refocus Attention to Customer Por
 - Have **Finance establish customer-specific credit limits**, particularly for larger and riskier accounts (Whales and Dolphins).
 - Have **Finance review extended payment terms**, especially 120-day arrangements, to reduce prolonged AR exposure and protect working capital.pop
 
-### 🛠️ What I built (Analytical Tools)
+## 🛠️ What I built (Analytical Tools)
+----
 - Cleaned & Transformed Dataset with indicators
 - Interactive Dashboard to monitor your initiatives
 
