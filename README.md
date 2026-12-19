@@ -290,21 +290,24 @@ There's Opportunity Found to Grow these customers
 
 - AR Exposure is concentrated on a few very high value customers (Whales + Dolphins)
   - Among 34 customers with overdue AR's - the top 15 accounts by overdue AR already account for 90% of Overdues (11.7M)
-  ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/5072b05075621e907927e8abea13ad0297007967/charts/overdue_ar_top15.png)
+    ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/5072b05075621e907927e8abea13ad0297007967/charts/overdue_ar_top15.png)
 
   - Among the top 15 accounts, most invoices (39) have aged within 1-60 days with a median age of 20 days. Immediate collection is required
-
-!(image_alt)[]
+    ![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/fd1c25fa19d1b999a4fdf58be7728c4372463de9/charts/overdue_ar_aging_top_15.png)
 
 **There is a big opportunity to grow existing customers and convert first-time buyers into repeat buyers for 2027.**
 - Out of 152 purchasing customers, 84 (55%) represent opportunities for growth based on their purchasing behavior.
-- 60 fall under Developing segments, accounting for **XX% of total sales**.
-- 24 are High-Value First-Time Buyers, accounting for **XX% of total sales**.
+- 60 fall under `Developing segments` (repeat purchasers but not yet consistently), accounting for **45 % of total untaxed sales**.
+- 24 are `High-Value First-Time Buyers` (average order value > 150K), accounting for **7 % of total untaxed sales**.
 
-**There is an opportunity to grow on healthier revenue customer profiles & manage riskier ones**
-- Most PC customers (53) fall under Very Healthy and Healthy segments (short payment terms and/or low to no overdue balances), presenting an opportunity to strengthen existing relationships.
-- However, just 20 Low and High Risk customers account for **55.6% of total AR (₱74.4M)**, making their closer monitoring and management a greater immediate priority heading into 2027.
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/fd1c25fa19d1b999a4fdf58be7728c4372463de9/charts/loyalty_scatter.png)
 
+**There is an opportunity to grow on healthier revenue customer profiles & a need to manage riskier ones**
+- Most PC customers (53) fall under `Very Healthy` and `Healthy` segments (short payment terms and/or low to no overdue balances), presenting an opportunity to strengthen these existing relationships.
+
+- However, just 20 `Low` and `High Risk` customers account for **55.6% of total AR (₱74.4M)**, making their closer monitoring and management a greater immediate priority heading into 2027.
+  
+![image_alt](https://github.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/blob/fd1c25fa19d1b999a4fdf58be7728c4372463de9/charts/cashflow_risk_summary.png)
 
 
 ## 💡 What I Recommend (Priorities)
