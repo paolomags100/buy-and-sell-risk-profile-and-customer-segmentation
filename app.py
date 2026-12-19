@@ -11,18 +11,24 @@ st.set_page_config(
     layout="wide"
 )
 
-# Compact styling
+
+# --------------------------------------------------
+# COMPACT STYLING
+# --------------------------------------------------
+
 st.markdown("""
 <style>
     .block-container {
-        padding-top: 1.5rem;
+        padding-top: 2rem;
         padding-bottom: 1rem;
         padding-left: 2rem;
         padding-right: 2rem;
     }
 
     h1 {
-        font-size: 1.65rem !important;
+        font-size: 2rem !important;
+        line-height: 1.3 !important;
+        margin-top: 0 !important;
         margin-bottom: 0.2rem !important;
     }
 
@@ -41,33 +47,101 @@ st.markdown("""
         font-size: 0.82rem !important;
     }
 
+    /* Tighter topline metric cards */
+    div[data-testid="stHorizontalBlock"] {
+        gap: 0.5rem !important;
+    }
+
     div[data-testid="stMetric"] {
-        padding: 8px 12px;
+        padding: 10px 12px;
         border: 1px solid rgba(128,128,128,0.2);
         border-radius: 7px;
     }
 
     div[data-testid="stMetricLabel"] {
-        font-size: 0.75rem !important;
+        font-size: 0.85rem !important;
     }
 
     div[data-testid="stMetricValue"] {
-        font-size: 1.35rem !important;
+        font-size: 1.75rem !important;
+        font-weight: 600 !important;
     }
 
     div[data-testid="stVerticalBlock"] {
         gap: 0.6rem;
     }
 
+    /* Smaller sidebar fonts */
     [data-testid="stSidebar"] {
-        font-size: 0.85rem;
+        font-size: 0.75rem !important;
+    }
+
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] input,
+    [data-testid="stSidebar"] div[data-baseweb="select"] {
+        font-size: 0.75rem !important;
+    }
+
+    [data-testid="stSidebar"] h2 {
+        font-size: 1rem !important;
+    }
+
+    /* Developer watermark */
+    .developer-watermark {
+        position: fixed;
+        bottom: 12px;
+        right: 20px;
+        z-index: 999999;
+        font-size: 11px;
+        color: rgba(100, 100, 100, 0.65);
+        letter-spacing: 0.3px;
+        pointer-events: none;
     }
 </style>
 """, unsafe_allow_html=True)
 
 
-st.title("PromoCentral – Customer Segmentation Dashboard")
-st.caption("Customer profiles, purchasing behaviour, revenue and AR risk")
+# --------------------------------------------------
+# PROMOCENTRAL HEADER
+# --------------------------------------------------
+
+col1, col2 = st.columns([1.3, 5], vertical_alignment="center")
+
+with col1:
+    st.image(
+        "promo_central_logo.webp",
+        width=220
+    )
+
+with col2:
+    st.markdown(
+        """
+        <div style="
+            padding-top: 12px;
+            padding-bottom: 12px;
+            overflow: visible;
+        ">
+            <h1 style="
+                font-size: 2rem;
+                line-height: 1.3;
+                margin: 0;
+                white-space: normal;
+            ">
+                Customer Segmentation Dashboard
+            </h1>
+            <p style="
+                font-size: 0.95rem;
+                margin-top: 8px;
+                margin-bottom: 0;
+                color: gray;
+            ">
+                Customer profiles, purchasing behaviour, revenue and AR risk
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
 
 # --------------------------------------------------
@@ -84,7 +158,36 @@ df = pd.read_csv("merged_summary_df_db.csv")
 st.sidebar.header("Filters")
 
 
-# 1. Employee Name Filter
+# 1. Search Customer Name
+search = st.sidebar.text_input("Search Customer Name")
+
+if "master_company_name" in df.columns and search:
+    df = df[
+        df["master_company_name"].astype(str).str.contains(
+            search,
+            case=False,
+            na=False
+        )
+    ]
+
+
+# 2. Payment Terms Filter
+if "payment_terms" in df.columns:
+
+    payment_options = sorted(
+        df["payment_terms"].dropna().unique()
+    )
+
+    selected_payment = st.sidebar.multiselect(
+        "Payment Terms",
+        payment_options,
+        default=payment_options
+    )
+
+    df = df[df["payment_terms"].isin(selected_payment)]
+
+
+# 3. Employee Name Filter
 if "employee_name" in df.columns:
 
     employee_options = sorted(
@@ -100,21 +203,7 @@ if "employee_name" in df.columns:
     df = df[df["employee_name"].isin(selected_employee)]
 
 
-# 2. Search Customer Name
-search = st.sidebar.text_input("Search Customer Name")
-
-if "master_company_name" in df.columns and search:
-
-    df = df[
-        df["master_company_name"].astype(str).str.contains(
-            search,
-            case=False,
-            na=False
-        )
-    ]
-
-
-# 3. Revenue Segment Filter
+# 4. Revenue Segment Filter
 if "revenue_segment" in df.columns:
 
     revenue_options = sorted(
@@ -130,7 +219,7 @@ if "revenue_segment" in df.columns:
     df = df[df["revenue_segment"].isin(selected_revenue)]
 
 
-# 4. Behaviour Segment Filter
+# 5. Behaviour Segment Filter
 if "behaviour_segment" in df.columns:
 
     behaviour_options = sorted(
@@ -146,7 +235,7 @@ if "behaviour_segment" in df.columns:
     df = df[df["behaviour_segment"].isin(selected_behaviour)]
 
 
-# 5. Cash Flow Risk Segment Filter
+# 6. Cash Flow Risk Segment Filter
 if "cashflow_risk_segment" in df.columns:
 
     risk_options = sorted(
@@ -162,7 +251,7 @@ if "cashflow_risk_segment" in df.columns:
     df = df[df["cashflow_risk_segment"].isin(selected_risk)]
 
 
-# 6. Profile Grade Filter
+# 7. Profile Grade Filter
 if "profile_grade" in df.columns:
 
     grade_order = [
@@ -193,7 +282,7 @@ if "profile_grade" in df.columns:
 
 st.subheader("Business Performance")
 
-col1, col2, col3 = st.columns(3)
+col1, col2, col3 = st.columns(3, gap="small")
 
 col1.metric(
     "Total Customers",
@@ -201,14 +290,12 @@ col1.metric(
 )
 
 if "total_sales" in df.columns:
-
     col2.metric(
         "Total Sales",
         f"₱{df['total_sales'].sum():,.2f}"
     )
 
 if "amount_overdue" in df.columns:
-
     col3.metric(
         "Total Overdue AR",
         f"₱{df['amount_overdue'].sum():,.2f}"
@@ -251,7 +338,7 @@ overall_profile_grade = assign_grade(overall_profile_score)
 
 
 # Overall profile metrics
-col1, col2 = st.columns(2)
+col1, col2 = st.columns(2, gap="small")
 
 col1.metric(
     "Overall Profile Score",
@@ -266,7 +353,7 @@ col2.metric(
 
 
 # Component scores
-col1, col2, col3 = st.columns(3)
+col1, col2, col3 = st.columns(3, gap="small")
 
 col1.metric(
     "Cash Flow Risk Score",
@@ -309,7 +396,6 @@ column_config = {}
 
 # All numeric columns
 for col in df.select_dtypes(include="number").columns:
-
     column_config[col] = st.column_config.NumberColumn(
         col,
         format="localized"
@@ -332,9 +418,7 @@ currency_columns = [
 ]
 
 for col in currency_columns:
-
     if col in df.columns:
-
         column_config[col] = st.column_config.NumberColumn(
             col,
             format="₱%,.2f"
@@ -372,14 +456,11 @@ def color_cashflow_risk(value):
 
 # Apply risk colors
 if "cashflow_risk_segment" in df.columns:
-
     styled_df = df.style.map(
         color_cashflow_risk,
         subset=["cashflow_risk_segment"]
     )
-
 else:
-
     styled_df = df
 
 
@@ -408,3 +489,14 @@ st.download_button(
     file_name="promocentral_customer_profiles.csv",
     mime="text/csv"
 )
+
+
+# --------------------------------------------------
+# DEVELOPER WATERMARK
+# --------------------------------------------------
+
+st.markdown("""
+<div class="developer-watermark">
+    Developed by: Paolo Magalona
+</div>
+""", unsafe_allow_html=True)
