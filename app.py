@@ -13,7 +13,7 @@ st.set_page_config(
 
 
 # --------------------------------------------------
-# COMPACT STYLING
+# STYLING
 # --------------------------------------------------
 
 st.markdown("""
@@ -47,7 +47,7 @@ st.markdown("""
         font-size: 0.82rem !important;
     }
 
-    /* Tighter topline metric cards */
+    /* Topline metric cards */
     div[data-testid="stHorizontalBlock"] {
         gap: 0.5rem !important;
     }
@@ -71,7 +71,7 @@ st.markdown("""
         gap: 0.6rem;
     }
 
-    /* Smaller sidebar fonts */
+    /* Sidebar fonts */
     [data-testid="stSidebar"] {
         font-size: 0.75rem !important;
     }
@@ -161,7 +161,7 @@ st.sidebar.header("Filters")
 # 1. Search Customer Name
 search = st.sidebar.text_input("Search Customer Name")
 
-if "master_company_name" in df.columns and search:
+if search:
     df = df[
         df["master_company_name"].astype(str).str.contains(
             search,
@@ -312,7 +312,7 @@ st.divider()
 st.subheader("Customer Portfolio Overview")
 
 
-# Calculate average scores, excluding nulls
+# Calculate average scores
 overall_profile_score = df["profile_score"].mean()
 cashflow_score = df["cashflow_risk_scores"].mean()
 revenue_score = df["revenue_scores"].mean()
@@ -394,20 +394,29 @@ st.caption(
 
 column_config = {}
 
-# All numeric columns
+# All numeric columns: exactly 2 decimal places
 for col in df.select_dtypes(include="number").columns:
+
     column_config[col] = st.column_config.NumberColumn(
         col,
-        format="localized"
+        format="%,.2f"
+    )
+
+
+# Sales rank: keep as whole number
+if "sales_rank" in df.columns:
+
+    column_config["sales_rank"] = st.column_config.NumberColumn(
+        "Sales Rank",
+        format="%d"
     )
 
 
 # Philippine Peso formatting
 currency_columns = [
-    "total_untaxed",
+    "total_untaxed_sales",
     "total_sales",
-    "total_taxed",
-    "total_tax",
+    "total_taxed_sales",
     "ar_amount",
     "ar_tax",
     "ar_untaxed",
@@ -418,7 +427,9 @@ currency_columns = [
 ]
 
 for col in currency_columns:
+
     if col in df.columns:
+
         column_config[col] = st.column_config.NumberColumn(
             col,
             format="₱%,.2f"
@@ -456,11 +467,14 @@ def color_cashflow_risk(value):
 
 # Apply risk colors
 if "cashflow_risk_segment" in df.columns:
+
     styled_df = df.style.map(
         color_cashflow_risk,
         subset=["cashflow_risk_segment"]
     )
+
 else:
+
     styled_df = df
 
 
