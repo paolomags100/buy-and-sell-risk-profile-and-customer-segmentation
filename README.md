@@ -276,8 +276,7 @@ There's Opportunity Found to Grow these customers
 
 ## 🚀 7. Plan of Action
 
-## 🔑  What I found (Key Insights) - AR & Revenue
-----
+### 🔑  What I found (Key Insights) - AR & Revenue
 
 **There is a cash flow dilemma, largely concentrated among a few customers**
 - 25% of total AR remains unpaid (P34.2M) with 9.5% being overdue (13M). That has created up to 7 months of AR Exposure -- creating conflict in cashflow wherein 7 months of unpaid AR remains tied to buyers
@@ -308,8 +307,7 @@ There's Opportunity Found to Grow these customers
 ![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/fd1c25fa19d1b999a4fdf58be7728c4372463de9/charts/cashflow_risk_summary.png)
 
 
-## 💡 What I Recommend (Priorities)
----
+### 💡 What I Recommend (Priorities)
 **Strategy:** Protect Cash Flow -> Tap Growth Potential -> Refocus Attention to Payment Quality
 
 **1. Immediate Action – Resolve Cash Flow ASAP**
@@ -330,7 +328,7 @@ There's Opportunity Found to Grow these customers
 - **Work with Finance to establish customer-specific credit limits**, particularly for larger and riskier accounts (Whales and Dolphins).
 - **Work with Finance to review extended payment terms**, especially 120-day arrangements, to reduce prolonged AR exposure and protect working capital.pop
 
-## 🛠️ What I built (Analytical Tools)
+### 🛠️ What I built (Analytical Tools)
 ----
 - Cleaned & Transformed Dataset with indicators
 - Interactive Dashboard to monitor your initiatives
