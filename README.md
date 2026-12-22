@@ -79,56 +79,39 @@ The project follows a structured Data Science workflow:
 
 The goal isn't necessarily to solve PC's cash flow problem through data alone. It's to give the executive team a better view of the business, with useful metrics and practical tools to help them understand their customers, assess risks, and make more informed decisions.
 
-## 🔍 5. Key Findings: Cashflow & AR Exposure Problem (EDA)
+## 🧩 5. Building the Customer Segmentation Framework:
 
-### 2026 Receivables Exposure: Where the Risk Lies
+**Healthy cash flow starts with the customer.** It's not enough to generate high sales; customers also need to pay on time, ideally have shorter payment terms, and show potential for consistent repeat purchases. 
 
-I looked at Accounts Receivable (AR). For a buy-and-sell business, the company pays suppliers first before collecting from customers, so managing AR is important for cash flow and operations running.
+To support better customer decisions and prevent future cash flow problems, I built a **Customer Segmentation Framework** to help PC understand which customers bring the most value, which pose greater collection risks, and which deserve closer attention.
 
-Here are some of the key insights I found in the 2026 and what they reveal about the company's AR situation:
-- As of Dec 4, **27% of total AR issued in 2026 remains unpaid (₱34.2M), with 10% (₱12.9M) already overdue.** *(Figure A)*
+The framework will assess each customer's profile and answer two key questions:
+1. **Idealness:** How valuable and suitable are they for the business? in terms of overall revenue and purchasing behaviour
+2. **Riskiness:** How much risk do they pose to cash flow?
 
-- **PC's AR exposure extends up to 7 months, exceeding the expected 4 months assuming all customers pay on time.** Invoices issued as early as June remain unsettled as of December, with actual cash-flow exposure potentially extending further when accounting for AP lead time. *(Figure A)*
+A customer generating the highest sales isn't necessarily the best customer for the business if those sales come with long payment terms and delayed collections.
 
-***AR exposure** - represents the period during in which how long the company's cash remains tied up in unpaid customer receivables.*
+ --- 
 
-#### Figure A
+### Are all big buyers really good customers?
 
-![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/edebbff7f6ecad0c174cb18e26d6ee97bda9b9f3/charts/ar_2026.png)
-  
+Not all. Here's an example:
 
-- **Long-term AR exposure is largely driven by extended payment terms (120 days) and unspecified arrangements.** 120-day terms account for ₱16.1M (47%) of unpaid AR, while 73% of AR under unspecified terms is already overdue. *(Figures B & C)*
+- **Ideal Customer: BDO Unibank (Rank 5 in Sales)** 
+  - Generates millions in revenue.
+  - Shorter payment terms (30 days).
+  - Consistently pays on time.
+  - Actively places repeat orders throughout the year.
+  - **Overall:** High revenue, reliable payments, and consistent purchasing behavior.
 
-#### Figure B & C
+- **High Revenue, Higher Risk: PMG Integrated (Rank 1 in Sales)** 
+  - Generates the highest revenue.
+  - Orders frequently.
+  - Extended payment terms (120 days).
+  - Half of its invoices are overdue.
 
-![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/edebbff7f6ecad0c174cb18e26d6ee97bda9b9f3/charts/unpaid_ar_breakdown.png)
+**The key takeaway:** Distinguish ideal from less ideal customers so PC can prioritize the right relationships and take action where needed.
 
-![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/edebbff7f6ecad0c174cb18e26d6ee97bda9b9f3/charts/unpaid_ar_by_terms.png)
-
-- **Most overdue accounts fall within the 0–60-day aging bucket**. However, some customers have significantly longer delays - with a few accounts exceeding 180 days overdue (highest was 310 days overdue). *(Figure D)*
-
-#### Figure D
-
-![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/edebbff7f6ecad0c174cb18e26d6ee97bda9b9f3/charts/ar_overdue_distribution.png)
-
-- **Importantly, these unpaid and overdue AR is highly concentrated among a few customers.** Of the 60 customers with unpaid balances, the top 15 account for 83% of total unpaid AR. PMG, Mead, and Konica alone make up approximately 40%. This suggests that prioritizing collection follow-ups with these key accounts could significantly help reduce exposure. *(Figures E & F)*
-
-#### Figure E & F
-
-![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/5de7392686be4c09f325a7e7e639d13f4c6259a8/charts/top_15_unpaid.png)
-
-![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/5de7392686be4c09f325a7e7e639d13f4c6259a8/charts/top_15_unpaid_bar.png)
-  
-
-
-## 🧩 6. Building the Customer Segmentation Framework:
-
-To help address casfhlow problems in the future, I built a **customer segmentation framework** to help PC better understand its customers and identify which ones to action on.
-
-The idea is to measure each customer's **'idealness' and 'riskiness'**, looking beyond revenue alone. A customer generating the most sales isn't necessarily the most ideal when payment terms and collection behavior are factored in.
-
-- **Ideal Customer: BDO Unibank *(rank 5 in sales)* -** Relatively short payment terms (30 days), pays on time, generates millions in revenue, and has been actively ordering throughout the year.
-- **Strong Revenue but Not Ideal: PMG Integrated *(rank 1 in sales)* -** Generates extremely high revenue and orders frequently, but poses a cash-flow risk due to long payment terms (120 days), with half of its invoices overdue.
 
 ![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/dbeeeffb9b3d1e517ef73e25ee7c39c35ae37e25/charts/sample-ideal-customer.png)
 
@@ -147,17 +130,23 @@ I determined the framework should be based on actual available data combining **
 
 Note: Further features were also added to the data to provide other useful information such as ***Recency*** (How recent have they ordered?) but not part of the framework.
 
+### And what method will use to classify them?
+---
+
 I used a **rule-based segmentation** approach to classify customers based on thresholds from key business metrics because:
 
 1. It is a simple and interpretable way to classify customers based on actual business activity.
 2. The sample size is relatively small (fewer than 200 customers), making rule-based segmentation more practical than applying complex clustering or machine learning models.
 
-### Feature Engineering - What are the data points?
+### What are the data points? (a.k.a feature engineering)
 ----
 dasd
+asdasd
+
+asdasd
 
 
-
+### What are the 3 segments?
 ---
 ### 1. Cash-Flow Risk Segmentation
 
@@ -274,32 +263,37 @@ There's Opportunity Found to Grow these customers
 
 
 
-## 🚀 7. Plan of Action
+## 🚀 6. Key Insights, Recommendations
+----
+**2026 Data Sources:**
+- **Invoices & AR** – Odoo Accounting and offline records
+- **Sales & Orders** – Odoo Quotations
+- **Customer Information** – Odoo CRM
+-----
+### 🔑 What are the Key Insights
 
-### 🔑  What I found (Key Insights) - AR & Revenue
-
-**There is a cash flow dilemma, largely concentrated among a few customers**
-- 25% of total AR remains unpaid (P34.2M) with 9.5% being overdue (13M). That has created up to 7 months of AR Exposure -- creating conflict in cashflow wherein 7 months of unpaid AR remains tied to buyers
+**1. A few customers are tying up millions in cash, putting pressure on PC's ability to fund operations**
+- 25% of total AR (₱34.2M) remains unpaid, with ₱13M overdue. Some balances have been outstanding for up to 7 months, highlighting the need to prioritize collections.
 
 ![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/5072b05075621e907927e8abea13ad0297007967/charts/2026_AR_table.png)
 
 ![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/1c854264610b79ad6c155b61827a57ad267e8cf0/charts/ar_2026.png)
 
-- AR Exposure is concentrated on a few very high value customers (Whales + Dolphins)
+- 7 month AR Exposure is concentrated among a few very high value customers (Whales + Dolphins)
   - Among 34 customers with overdue AR's - the top 15 accounts by overdue AR already account for 90% of Overdues (11.7M)
     ![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/5072b05075621e907927e8abea13ad0297007967/charts/overdue_ar_top15.png)
 
-  - Among the top 15 accounts, most invoices (39) have aged within 1-60 days with a median age of 20 days. Immediate collection is required
+  - Furthermore, among the top 15 accounts, most invoices (39) have aged within 1-60 days with a median age of 20 days. Immediate collection is required
     ![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/fd1c25fa19d1b999a4fdf58be7728c4372463de9/charts/overdue_ar_aging_top_15.png)
 
-**There is a big opportunity to grow existing customers and convert first-time buyers into repeat buyers for 2027.**
-- Out of 152 purchasing customers, 84 (55%) represent opportunities for growth based on their purchasing behavior.
+**2. 84 existing and first-time customers offer opportunities to grow sales in 2027.**
+- Out of 152 purchasing customers, 84 (55% of overall sales) represent opportunities for growth based on their purchasing behavior.
 - 60 fall under `Developing segments` (repeat purchasers but frequent enough to be established), accounting for **45 % of total untaxed sales**.
 - While 24 are considered `High-Value First-Time Buyers` (average order value > 150K), accounting for **7 % of total untaxed sales**.
 
 ![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/fd1c25fa19d1b999a4fdf58be7728c4372463de9/charts/loyalty_scatter.png)
 
-**There is an opportunity to grow on healthier revenue customer profiles & a need to manage riskier ones**
+**3. Most customers are healthy to cashflow, but a smaller group poses greater cash-flow risks.**
 - Most PC customers (53) fall under `Very Healthy` and `Healthy` segments (short payment terms and/or low to no overdue balances), presenting an opportunity to strengthen these existing relationships.
 
 - However, just 20 `Low` and `High Risk` customers account for **55.6% of total AR (₱74.4M)**, making their closer monitoring and management a greater immediate priority heading into 2027.
@@ -307,15 +301,16 @@ There's Opportunity Found to Grow these customers
 ![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/fd1c25fa19d1b999a4fdf58be7728c4372463de9/charts/cashflow_risk_summary.png)
 
 
-### 💡 What I Recommend (Priorities)
-**Strategy:** Protect Cash Flow -> Tap Growth Potential -> Refocus Attention to Payment Quality
 
-**1. Immediate Action – Resolve Cash Flow ASAP**
+### 💡 Recommendations for Sustainable Growth and Healthier Cash Flow for 2027
+----
+
+**1. Immediate Actions – Resolve Cash Flow ASAP**
 - Have **Finance prioritize collections** from the top 15 customers, which account for 90% of total overdue AR.
 - Have **Finance and AEs coordinate on early collection efforts** to prevent invoices from progressing into older aging buckets.
 
 
-**2. Operational Improvement - Focus on your Growth Potential & Ideal Customers**
+**2. Operational Improvements - Focus on your Growth Potential & Ideal Customers**
 - Have **AEs review customer profiles** before acting on upcoming quotations.
 - Reprioritize AE efforts beyond revenue alone by balancing:
   - **Growth:** Develop customers with high order frequency and/or average order values, and convert High-Value First-Time Buyers into repeat customers.
@@ -324,16 +319,14 @@ There's Opportunity Found to Grow these customers
 - Have **AEs monitor customer recency** to identify declining purchasing activity and re-engagement opportunities.
 
 
-**3. Strategic Improvement – Improve Customer Portfolio Management**
+**3. Strategic Improvements – Improve Customer Portfolio Management**
 - **Work with Finance to establish customer-specific credit limits**, particularly for larger and riskier accounts (Whales and Dolphins).
 - **Work with Finance to review extended payment terms**, especially 120-day arrangements, to reduce prolonged AR exposure and protect working capital.pop
 
-### 🛠️ What I built (Analytical Tools)
-----
+
+## 🛠️ 7. Monitoring Progress (Interactive Dashboard)
+
 - Cleaned & Transformed Dataset with indicators
-- Interactive Dashboard to monitor your initiatives
+- Interactive Dashboard to monitor your progress
 
-## 🤖 7. Interactive Dashboard – Integrating Customer Profiles with a Prioritization Scoring Model
-
-Here I will model out a score combining these 3 segments; each with different weights based on importance
 
