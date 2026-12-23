@@ -263,14 +263,14 @@ There's Opportunity Found to Grow these customers
 
 
 
-## 🚀 6. Key Insights, Recommendations
+## 🚀 6. Key Insights & Recommendations
 ----
 **2026 Data Sources:**
 - **Invoices & AR** – Odoo Accounting and offline records
 - **Sales & Orders** – Odoo Quotations
 - **Customer Information** – Odoo CRM
 -----
-### 🔑 What are the Key Insights
+### 🔑 What Customer Sales and AR Data Reveals
 
 **1. A few customers are tying up millions in cash, putting pressure on PC's ability to fund operations**
 - 25% of total AR (₱34.2M) remains unpaid, with ₱13M overdue. Some balances have been outstanding for up to 7 months, highlighting the need to prioritize collections.

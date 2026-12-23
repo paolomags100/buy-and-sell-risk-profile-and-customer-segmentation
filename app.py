@@ -1,547 +1,1606 @@
 
 import streamlit as st
 import pandas as pd
+import altair as alt
+import os
+from datetime import datetime
 
-# --------------------------------------------------
+
+# ==================================================
 # PAGE CONFIGURATION
-# --------------------------------------------------
+# ==================================================
 
 st.set_page_config(
     page_title="PromoCentral | Customer Dashboard",
+    page_icon="📊",
     layout="wide"
 )
 
 
-# --------------------------------------------------
-# STYLING
-# --------------------------------------------------
+# ==================================================
+# PROMOCENTRAL VISUAL THEME
+# ==================================================
 
 st.markdown("""
 <style>
-    .block-container {
-        padding-top: 2rem;
-        padding-bottom: 1rem;
-        padding-left: 2rem;
-        padding-right: 2rem;
-    }
 
-    h1 {
-        font-size: 2rem !important;
-        line-height: 1.3 !important;
-        margin-top: 0 !important;
-        margin-bottom: 0.2rem !important;
-    }
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-    h2 {
-        font-size: 1.2rem !important;
-        margin-top: 0.5rem !important;
-        margin-bottom: 0.5rem !important;
-    }
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+}
 
-    h3 {
-        font-size: 1rem !important;
-        margin-bottom: 0.3rem !important;
-    }
+.stApp {
+    background-color: #F5F6F8;
+    color: #252B33;
+}
 
-    p, label, .stCaption {
-        font-size: 0.82rem !important;
-    }
+/* MAIN CONTENT */
 
-    div[data-testid="stHorizontalBlock"] {
-        gap: 0.5rem !important;
-    }
+.block-container {
+    padding-top: 3rem !important;
+    padding-bottom: 1rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    max-width: 100%;
+}
 
-    div[data-testid="stMetric"] {
-        padding: 12px 14px;
-        border: 1px solid rgba(128,128,128,0.2);
-        border-radius: 7px;
-    }
+/* HEADINGS */
 
-    div[data-testid="stMetricLabel"] {
-        font-size: 0.9rem !important;
-    }
+h1 {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    color: #252B33 !important;
+    line-height: 1.35 !important;
+    margin-top: 0 !important;
+    margin-bottom: 5px !important;
+}
 
-    div[data-testid="stMetricValue"] {
-        font-size: 1.75rem !important;
-        font-weight: 600 !important;
-    }
+h2 {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    color: #252B33 !important;
+}
 
-    div[data-testid="stVerticalBlock"] {
-        gap: 0.6rem;
-    }
+h3 {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: #252B33 !important;
+}
 
-    [data-testid="stSidebar"] {
-        font-size: 0.75rem !important;
-    }
+.section-heading {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #252B33;
+    line-height: 1.4;
+    margin-top: 12px;
+    margin-bottom: 9px;
+}
 
-    [data-testid="stSidebar"] label,
-    [data-testid="stSidebar"] p,
-    [data-testid="stSidebar"] input,
-    [data-testid="stSidebar"] div[data-baseweb="select"] {
-        font-size: 0.75rem !important;
-    }
+/* BODY TEXT */
 
-    [data-testid="stSidebar"] h2 {
-        font-size: 1rem !important;
-    }
+p, label, .stCaption {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 12px !important;
+    color: #6B7280;
+}
 
-    /* Developer watermark */
-    .developer-watermark {
-        position: fixed;
-        bottom: 12px;
-        right: 20px;
-        z-index: 999999;
-        font-size: 11px;
-        color: rgba(100, 100, 100, 0.65);
-        letter-spacing: 0.3px;
-        pointer-events: none;
-    }
+.stCaption {
+    margin-bottom: 6px !important;
+}
+
+/* HEADER */
+
+.header-subtitle {
+    color: #737B86;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.header-date {
+    color: #737B86;
+    font-size: 11px;
+    text-align: right;
+    line-height: 1.7;
+}
+
+/* SECTION ACCENTS */
+
+.section-blue {
+    border-left: 4px solid #2878B5;
+    padding-left: 9px;
+}
+
+.section-red {
+    border-left: 4px solid #E85D4A;
+    padding-left: 9px;
+}
+
+.section-green {
+    border-left: 4px solid #2E8B57;
+    padding-left: 9px;
+}
+
+.section-neutral {
+    border-left: 4px solid #AAB2BD;
+    padding-left: 9px;
+}
+
+/* KPI CARDS */
+
+div[data-testid="stMetric"] {
+    background: #FFFFFF;
+    border: 1px solid #E6E9ED;
+    border-radius: 9px;
+    padding: 8px 11px !important;
+    min-height: 68px;
+    box-shadow: 0 1px 2px rgba(20, 30, 40, 0.025);
+}
+
+div[data-testid="stMetricLabel"] {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    color: #737B86 !important;
+}
+
+div[data-testid="stMetricValue"] {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 23px !important;
+    font-weight: 700 !important;
+    color: #252B33 !important;
+}
+
+/* KPI HELP ICON */
+
+div[data-testid="stMetric"] button {
+    color: #2878B5 !important;
+}
+
+/* CONTAINERS */
+
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: #FFFFFF;
+    border: 1px solid #E6E9ED !important;
+    border-radius: 10px !important;
+    box-shadow: 0 1px 3px rgba(20, 30, 40, 0.025);
+}
+
+div[data-testid="stHorizontalBlock"] {
+    gap: 0.5rem !important;
+}
+
+div[data-testid="stVerticalBlock"] {
+    gap: 0.4rem !important;
+}
+
+/* INPUTS */
+
+div[data-baseweb="select"] > div,
+div[data-baseweb="input"] > div {
+    background-color: #FFFFFF !important;
+    border-color: #DDE1E6 !important;
+    border-radius: 7px !important;
+}
+
+div[data-baseweb="select"] span,
+.stTextInput input {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 12px !important;
+}
+
+.stMultiSelect [data-baseweb="tag"] {
+    background-color: #E8F1F8 !important;
+    color: #205E8C !important;
+}
+
+/* BUTTONS */
+
+.stButton button,
+.stDownloadButton button {
+    background-color: #2878B5;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    padding: 7px 14px;
+}
+
+.stButton button:hover,
+.stDownloadButton button:hover {
+    background-color: #205E8C;
+    color: #FFFFFF;
+    border: none;
+}
+
+/* SIDEBAR */
+
+[data-testid="stSidebar"] {
+    background-color: #FFFFFF;
+    border-right: 1px solid #E6E9ED;
+}
+
+[data-testid="stSidebar"] h2 {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #252B33 !important;
+}
+
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] input {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 11px !important;
+}
+
+/* TABLE
+   Keep overflow visible so the native toolbar
+   is not clipped by the surrounding container.
+*/
+
+div[data-testid="stDataFrame"] {
+    border: 1px solid #E6E9ED;
+    border-radius: 9px;
+    overflow: visible !important;
+}
+
+/* DIVIDERS */
+
+hr {
+    border-color: #E1E5EA !important;
+    margin-top: 12px !important;
+    margin-bottom: 12px !important;
+}
+
+/* WATERMARK */
+
+.developer-watermark {
+    position: fixed;
+    bottom: 10px;
+    right: 18px;
+    z-index: 999999;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    color: #A0A7B0;
+    pointer-events: none;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
 
-# --------------------------------------------------
-# PROMOCENTRAL HEADER
-# --------------------------------------------------
+# ==================================================
+# LOAD CUSTOMER DATA
+# ==================================================
 
-col1, col2 = st.columns([1.3, 5], vertical_alignment="center")
+data_file = "merged_summary_df_db.csv"
+logo_file = "promo_central_logo.webp"
 
-with col1:
-    st.image("promo_central_logo.webp", width=220)
+df = pd.read_csv(data_file)
 
-with col2:
+data_updated_date = datetime.fromtimestamp(
+    os.path.getmtime(data_file)
+).strftime("%B %d, %Y")
+
+
+# ==================================================
+# DASHBOARD HEADER
+# ==================================================
+
+header_col1, header_col2, header_col3 = st.columns(
+    [2, 7, 2],
+    vertical_alignment="center"
+)
+
+with header_col1:
+
+    if os.path.exists(logo_file):
+        st.image(logo_file, width=240)
+    else:
+        st.warning("PromoCentral logo file not found.")
+
+with header_col2:
+
     st.markdown(
         """
-        <div style="
-            padding-top: 12px;
-            padding-bottom: 12px;
-            overflow: visible;
-        ">
-            <h1 style="
-                font-size: 2rem;
-                line-height: 1.3;
-                margin: 0;
-                white-space: normal;
-            ">
-                Customer Segmentation Dashboard
-            </h1>
-            <p style="
-                font-size: 0.95rem;
-                margin-top: 8px;
-                margin-bottom: 0;
-                color: gray;
-            ">
-                Customer profiles, purchasing behaviour, revenue and AR risk
-            </p>
+        <div style="padding-top:5px; padding-bottom:5px;">
+            <h1>Customer Segmentation Dashboard</h1>
+            <div class="header-subtitle">
+                Customer profiles, purchasing behaviour,
+                revenue and AR risk
+            </div>
         </div>
         """,
         unsafe_allow_html=True
     )
 
+with header_col3:
 
-# --------------------------------------------------
-# LOAD CUSTOMER DATA
-# --------------------------------------------------
+    st.markdown(
+        f"""
+        <div class="header-date">
+            <b>DATA LAST UPDATED</b><br>
+            {data_updated_date}
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
-df = pd.read_csv("merged_summary_df_db.csv")
+st.divider()
 
 
-# --------------------------------------------------
-# SIDEBAR FILTERS
-# --------------------------------------------------
+# ==================================================
+# GLOBAL FILTERS
+# ==================================================
 
-st.sidebar.header("Filters")
+st.sidebar.header("Global Filters")
+
+base_df = df.copy()
 
 
-# 1. Search Customer Name
-search = st.sidebar.text_input("Search Customer Name")
+# 1. CUSTOMER NAME SEARCH
 
-if search:
+search = st.sidebar.text_input(
+    "Customer Name Search",
+    placeholder="Type customer name..."
+)
+
+if search.strip():
+
     df = df[
         df["master_company_name"].astype(str).str.contains(
-            search,
+            search.strip(),
             case=False,
-            na=False
+            na=False,
+            regex=False
         )
     ]
 
 
-# 2. Payment Terms Filter
-if "payment_terms" in df.columns:
+# 2. AE NAME
+
+if "employee_name" in base_df.columns:
+
+    ae_options = sorted(
+        base_df["employee_name"].dropna().unique()
+    )
+
+    selected_ae_global = st.sidebar.selectbox(
+        "AE Name",
+        options=["All"] + ae_options,
+        index=0
+    )
+
+    if selected_ae_global != "All":
+
+        df = df[
+            df["employee_name"] == selected_ae_global
+        ]
+
+
+# 3. PAYMENT TERMS
+
+if "payment_terms" in base_df.columns:
 
     payment_options = sorted(
-        df["payment_terms"].dropna().unique()
+        base_df["payment_terms"].dropna().unique()
     )
 
-    selected_payment = st.sidebar.multiselect(
+    selected_payment_global = st.sidebar.selectbox(
         "Payment Terms",
-        payment_options,
-        default=payment_options
+        options=["All"] + payment_options,
+        index=0
     )
 
-    df = df[df["payment_terms"].isin(selected_payment)]
+    if selected_payment_global != "All":
+
+        df = df[
+            df["payment_terms"] == selected_payment_global
+        ]
 
 
-# 3. Employee Name Filter
-if "employee_name" in df.columns:
+# 4. REVENUE SEGMENT
 
-    employee_options = sorted(
-        df["employee_name"].dropna().unique()
-    )
-
-    selected_employee = st.sidebar.multiselect(
-        "Employee Name",
-        employee_options,
-        default=employee_options
-    )
-
-    df = df[df["employee_name"].isin(selected_employee)]
-
-
-# 4. Revenue Segment Filter
-if "revenue_segment" in df.columns:
+if "revenue_segment" in base_df.columns:
 
     revenue_options = sorted(
-        df["revenue_segment"].dropna().unique()
+        base_df["revenue_segment"].dropna().unique()
     )
 
-    selected_revenue = st.sidebar.multiselect(
+    selected_revenue_global = st.sidebar.selectbox(
         "Revenue Segment",
-        revenue_options,
-        default=revenue_options
+        options=["All"] + revenue_options,
+        index=0
     )
 
-    df = df[df["revenue_segment"].isin(selected_revenue)]
+    if selected_revenue_global != "All":
+
+        df = df[
+            df["revenue_segment"] == selected_revenue_global
+        ]
 
 
-# 5. Behaviour Segment Filter
-if "behaviour_segment" in df.columns:
+# 5. BEHAVIOUR SEGMENT
+
+if "behaviour_segment" in base_df.columns:
 
     behaviour_options = sorted(
-        df["behaviour_segment"].dropna().unique()
+        base_df["behaviour_segment"].dropna().unique()
     )
 
-    selected_behaviour = st.sidebar.multiselect(
+    selected_behaviour_global = st.sidebar.selectbox(
         "Behaviour Segment",
-        behaviour_options,
-        default=behaviour_options
+        options=["All"] + behaviour_options,
+        index=0
     )
 
-    df = df[df["behaviour_segment"].isin(selected_behaviour)]
+    if selected_behaviour_global != "All":
+
+        df = df[
+            df["behaviour_segment"] == selected_behaviour_global
+        ]
 
 
-# 6. Cash Flow Risk Segment Filter
-if "cashflow_risk_segment" in df.columns:
+# 6. CASH FLOW RISK
 
-    risk_options = sorted(
-        df["cashflow_risk_segment"].dropna().unique()
+if "cashflow_risk_segment" in base_df.columns:
+
+    cashflow_options = sorted(
+        base_df["cashflow_risk_segment"].dropna().unique()
     )
 
-    selected_risk = st.sidebar.multiselect(
-        "Cash Flow Risk Segment",
-        risk_options,
-        default=risk_options
+    selected_cashflow_global = st.sidebar.selectbox(
+        "Cash Flow Risk",
+        options=["All"] + cashflow_options,
+        index=0
     )
 
-    df = df[df["cashflow_risk_segment"].isin(selected_risk)]
+    if selected_cashflow_global != "All":
 
-
-# 7. Profile Grade Filter
-if "profile_grade" in df.columns:
-
-    grade_order = [
-        "A - Ideal",
-        "B - Develop",
-        "C - Needs Attention",
-        "D - Unhealthy",
-        "Ungraded"
-    ]
-
-    grade_options = [
-        grade for grade in grade_order
-        if grade in df["profile_grade"].dropna().unique()
-    ]
-
-    selected_grade = st.sidebar.multiselect(
-        "Profile Grade",
-        grade_options,
-        default=grade_options
-    )
-
-    df = df[df["profile_grade"].isin(selected_grade)]
-
-
-# --------------------------------------------------
-# DASHBOARD TABS
-# --------------------------------------------------
-
-tab1, tab2 = st.tabs([
-    "Customer Portfolio",
-    "Accounts Receivable"
-])
+        df = df[
+            df["cashflow_risk_segment"] == selected_cashflow_global
+        ]
 
 
 # ==================================================
-# TAB 1: CUSTOMER PORTFOLIO
+# 1. CUSTOMER SEGMENT BREAKDOWN
 # ==================================================
 
-with tab1:
+st.markdown(
+    '<div class="section-heading">Customer Segment Breakdown</div>',
+    unsafe_allow_html=True
+)
 
-    # ----------------------------------------------
-    # 1. BUSINESS PERFORMANCE
-    # ----------------------------------------------
+st.caption("Executive Overview")
 
-    st.subheader("Business Performance")
+metric_option = st.radio(
+    "View by:",
+    ["Customer Count", "Revenue Contribution (₱)"],
+    horizontal=True
+)
 
-    col1, col2, col3 = st.columns(3, gap="small")
+if metric_option == "Customer Count":
 
-    col1.metric(
-        "Total Customers",
-        f"{len(df):,}"
-    )
+    value_column = "master_company_name"
+    axis_title = "Number of Customers"
+    number_format = ",.0f"
 
-    if "total_sales" in df.columns:
-        col2.metric(
-            "Total Sales",
-            f"₱{df['total_sales'].sum():,.2f}"
-        )
+else:
 
-    if "amount_overdue" in df.columns:
-        col3.metric(
-            "Total Overdue AR",
-            f"₱{df['amount_overdue'].sum():,.2f}"
-        )
-
-    st.divider()
+    value_column = "total_untaxed_sales"
+    axis_title = "Untaxed Sales (₱)"
+    number_format = ",.0f"
 
 
-    # ----------------------------------------------
-    # 2. CUSTOMER PORTFOLIO OVERVIEW
-    # ----------------------------------------------
+# --------------------------------------------------
+# SEGMENT SORTING
+# --------------------------------------------------
 
-    st.subheader("Customer Portfolio Overview")
+segment_sort_orders = {
 
-    overall_profile_score = df["profile_score"].mean()
-    cashflow_score = df["cashflow_risk_scores"].mean()
-    revenue_score = df["revenue_scores"].mean()
-    loyalty_score = df["loyalty_scores"].mean()
+    "profile_grade": ["A", "B", "C", "D"],
 
+    "revenue_segment": ["Whale", "Dolphin", "Fish"],
 
-    def assign_grade(score):
+    "behaviour_segment": [
+        "Established Bulk",
+        "Developing High-Value",
+        "Developing Mid-Value",
+        "Small First-Time",
+        "High Value-First Time"
+    ],
 
-        if pd.isna(score):
-            return "Ungraded"
-        elif score >= 90:
-            return "A - Ideal"
-        elif score >= 70:
-            return "B - Develop"
-        elif score >= 50:
-            return "C - Needs Attention"
-        else:
-            return "D - Unhealthy"
-
-
-    overall_profile_grade = assign_grade(overall_profile_score)
-
-    col1, col2 = st.columns(2, gap="small")
-
-    col1.metric(
-        "Overall Profile Score",
-        f"{overall_profile_score:.2f}"
-        if pd.notna(overall_profile_score) else "N/A"
-    )
-
-    col2.metric(
-        "Overall Profile Grade",
-        overall_profile_grade
-    )
-
-    col1, col2, col3 = st.columns(3, gap="small")
-
-    col1.metric(
-        "Cash Flow Risk Score",
-        f"{cashflow_score:.2f}"
-        if pd.notna(cashflow_score) else "N/A"
-    )
-
-    col2.metric(
-        "Revenue Score",
-        f"{revenue_score:.2f}"
-        if pd.notna(revenue_score) else "N/A"
-    )
-
-    col3.metric(
-        "Loyalty Score",
-        f"{loyalty_score:.2f}"
-        if pd.notna(loyalty_score) else "N/A"
-    )
-
-    st.divider()
-
-
-    # ----------------------------------------------
-    # 3. CUSTOMER PROFILE TABLE
-    # ----------------------------------------------
-
-    st.subheader("Complete Customer Profile")
-
-    st.caption(
-        f"Showing {len(df):,} customers and {len(df.columns):,} columns"
-    )
-
-
-    # Column formatting
-    column_config = {}
-
-    for col in df.select_dtypes(include="number").columns:
-
-        column_config[col] = st.column_config.NumberColumn(
-            col,
-            format="%,.2f"
-        )
-
-
-    # Sales rank: whole number
-    if "sales_rank" in df.columns:
-
-        column_config["sales_rank"] = st.column_config.NumberColumn(
-            "Sales Rank",
-            format="%d"
-        )
-
-
-    # Currency formatting
-    currency_columns = [
-        "total_untaxed_sales",
-        "total_sales",
-        "total_taxed_sales",
-        "ar_amount",
-        "ar_tax",
-        "ar_untaxed",
-        "paid_ar",
-        "unpaid_ar",
-        "amount_overdue",
-        "avg_order_value"
+    "cashflow_risk_segment": [
+        "Very Healthy",
+        "Healthy",
+        "Low Risk",
+        "High Risk"
     ]
+}
 
-    for col in currency_columns:
 
-        if col in df.columns:
+segment_columns = [
+    ("Profile Grade", "profile_grade"),
+    ("Revenue Segments", "revenue_segment"),
+    ("Loyalty Segments", "behaviour_segment"),
+    ("Cash Flow Risk Segments", "cashflow_risk_segment")
+]
 
-            column_config[col] = st.column_config.NumberColumn(
-                col,
-                format="₱%,.2f"
+
+# --------------------------------------------------
+# CHART INFORMATION
+# --------------------------------------------------
+
+chart_information = {
+
+    "profile_grade": """
+    **Overall customer profile**
+
+    Combines revenue contribution, cash-flow risk,
+    and purchasing behaviour.
+
+    - **A – Must Retain:** Strong overall profile.
+    - **B – Healthy:** Generally healthy profile.
+    - **C – Needs Review:** Requires closer attention.
+    - **D – Reassess Relationship:** Weak overall profile.
+    """,
+
+    "revenue_segment": """
+    **Revenue contribution**
+
+    Groups customers by their total untaxed sales.
+
+    - **Whale:** ₱3M and above.
+    - **Dolphin:** ₱500K to below ₱3M.
+    - **Fish:** Below ₱500K.
+    """,
+
+    "behaviour_segment": """
+    **Purchasing behaviour**
+
+    Groups customers by order frequency,
+    average order value, and basket size.
+
+    - **Established Bulk:** Established repeat bulk buyers.
+    - **Developing High-Value:** Repeat buyers with high-value purchases.
+    - **Developing Mid-Value:** Repeat buyers with mid-value purchases.
+    - **High Value-First Time:** First-time buyers with high-value purchases.
+    - **Small First-Time:** First-time buyers with smaller purchases.
+
+    **High-value:** AOV ≥ ₱150K or basket size ≥ 1,000 units.
+
+    **Established:** More than 10 orders and over 5 months active.
+    """,
+
+    "cashflow_risk_segment": """
+    **Cash-flow exposure**
+
+    Based on two equally weighted factors:
+
+    - **Payment terms (50%):** Longer terms increase exposure.
+    - **Overdue AR (50%):** Higher overdue balances increase risk.
+
+    - **Very Healthy:** Score 0–20.
+    - **Healthy:** Score 21–40.
+    - **Low Risk:** Score 41–60.
+    - **High Risk:** Score 61–100.
+    """
+}
+
+
+# --------------------------------------------------
+# FOUR CHARTS IN ONE ROW
+# --------------------------------------------------
+
+chart_cols = st.columns(4, gap="small")
+
+for chart_col, (chart_title, segment_column) in zip(
+    chart_cols,
+    segment_columns
+):
+
+    with chart_col:
+
+        with st.container(border=True):
+
+            title_col, info_col = st.columns(
+                [5, 1],
+                vertical_alignment="center"
+            )
+
+            with title_col:
+
+                st.markdown(
+                    f"""
+                    <div style="
+                        font-size:14px;
+                        font-weight:700;
+                        color:#252B33;
+                        margin-bottom:4px;
+                    ">
+                        {chart_title}
+                    </div>
+                    """,
+                    unsafe_allow_html=True
+                )
+
+            with info_col:
+
+                with st.popover("ⓘ"):
+                    st.markdown(chart_information[segment_column])
+
+            if segment_column not in df.columns:
+                st.warning(f"Missing column: {segment_column}")
+                continue
+
+            if value_column not in df.columns:
+                st.warning(f"Missing column: {value_column}")
+                continue
+
+            # AGGREGATION
+
+            if metric_option == "Customer Count":
+
+                chart_df = (
+                    df.groupby(segment_column, dropna=False)[
+                        "master_company_name"
+                    ]
+                    .nunique()
+                    .reset_index()
+                )
+
+            else:
+
+                chart_df = (
+                    df.groupby(segment_column, dropna=False)[
+                        "total_untaxed_sales"
+                    ]
+                    .sum()
+                    .reset_index()
+                )
+
+            chart_df.columns = ["Segment", "Value"]
+
+            chart_df["Segment"] = (
+                chart_df["Segment"].fillna("Unclassified")
+            )
+
+            # PERCENTAGE SHARE
+
+            total_value = chart_df["Value"].sum()
+
+            if total_value != 0:
+                chart_df["Share"] = (
+                    chart_df["Value"] / total_value
+                ) * 100
+            else:
+                chart_df["Share"] = 0
+
+            # SORTING
+
+            sort_order = segment_sort_orders[segment_column]
+
+            additional_segments = [
+                segment
+                for segment in chart_df["Segment"].tolist()
+                if segment not in sort_order
+            ]
+
+            sort_order = sort_order + additional_segments
+
+            # CHART SCALE
+
+            max_value = (
+                chart_df["Value"].max()
+                if not chart_df.empty
+                else 0
+            )
+
+            x_max = max_value * 1.45 if max_value > 0 else 1
+
+            # LABELS
+
+            chart_df["Value_Label"] = chart_df["Value"].apply(
+                lambda x: f"{x:,.0f}"
+            )
+
+            chart_df["Share_Label"] = chart_df["Share"].apply(
+                lambda x: f"({x:.0f}%)"
+            )
+
+            chart_df["Share_Position"] = chart_df.apply(
+                lambda row: (
+                    row["Value"]
+                    + x_max * (
+                        (len(row["Value_Label"]) * 7 + 10) / 260
+                    )
+                ),
+                axis=1
+            )
+
+            # BASE CHART
+
+            base = alt.Chart(chart_df).encode(
+
+                x=alt.X(
+                    "Value:Q",
+                    title=axis_title,
+                    scale=alt.Scale(
+                        domain=[0, x_max],
+                        nice=False
+                    ),
+                    axis=alt.Axis(
+                        titleFontSize=11,
+                        titleFontWeight="normal",
+                        titleColor="#737B86",
+                        titlePadding=7,
+                        labelFontSize=10,
+                        labelColor="#737B86",
+                        format=number_format,
+                        grid=False,
+                        ticks=False,
+                        domain=False
+                    )
+                ),
+
+                y=alt.Y(
+                    "Segment:N",
+                    sort=sort_order,
+                    title=None,
+                    axis=alt.Axis(
+                        labelFontSize=10,
+                        labelColor="#5F6873",
+                        labelPadding=4,
+                        labelLimit=125,
+                        ticks=False,
+                        domain=False,
+                        grid=False
+                    )
+                ),
+
+                tooltip=[
+                    alt.Tooltip("Segment:N", title="Segment"),
+                    alt.Tooltip(
+                        "Value:Q",
+                        title=axis_title,
+                        format=number_format
+                    ),
+                    alt.Tooltip(
+                        "Share:Q",
+                        title="Share",
+                        format=".0f"
+                    )
+                ]
+            )
+
+            # BAR COLOR
+
+            bar_color = (
+                "#2E8B57"
+                if segment_column == "profile_grade"
+                else "#2878B5"
+            )
+
+            bars = base.mark_bar(
+                color=bar_color,
+                size=13,
+                cornerRadiusEnd=3
+            )
+
+            # VALUE LABELS
+
+            value_labels = base.mark_text(
+                align="left",
+                baseline="middle",
+                dx=4,
+                fontSize=10,
+                fontWeight="bold",
+                color="#252B33",
+                clip=False
+            ).encode(
+                text=alt.Text("Value_Label:N")
+            )
+
+            # PERCENTAGE LABELS
+
+            percentage_labels = alt.Chart(chart_df).mark_text(
+                align="left",
+                baseline="middle",
+                dx=4,
+                fontSize=9,
+                fontWeight="bold",
+                color="#E85D4A",
+                clip=False
+            ).encode(
+
+                x=alt.X(
+                    "Share_Position:Q",
+                    scale=alt.Scale(
+                        domain=[0, x_max],
+                        nice=False
+                    )
+                ),
+
+                y=alt.Y(
+                    "Segment:N",
+                    sort=sort_order
+                ),
+
+                text=alt.Text("Share_Label:N")
+            )
+
+            chart = (
+                alt.layer(
+                    bars,
+                    value_labels,
+                    percentage_labels
+                )
+                .properties(
+                    height=245,
+                    padding={
+                        "left": 2,
+                        "right": 12,
+                        "top": 5,
+                        "bottom": 5
+                    }
+                )
+                .configure_view(stroke=None)
+                .configure_axis(grid=False)
+            )
+
+            st.altair_chart(
+                chart,
+                use_container_width=True
             )
 
 
-    # Cash flow risk colors
-    risk_colors = {
-        "Very Healthy": "#006400",
-        "Healthy": "#90EE90",
-        "Low Risk": "#FFFFE0",
-        "High Risk": "#FF0000"
+st.divider()
+
+
+# ==================================================
+# 2. CUSTOMER PROFILE SCORES
+# ==================================================
+
+st.markdown(
+    '<div class="section-heading">Customer Profile Scores</div>',
+    unsafe_allow_html=True
+)
+
+st.caption(
+    "Average customer scores across the currently selected portfolio."
+)
+
+overall_profile_score = df["priority_score"].mean()
+cashflow_score = df["cashflow_risk_scores"].mean()
+revenue_score = df["revenue_scores"].mean()
+loyalty_score = df["loyalty_scores"].mean()
+
+
+def assign_grade(score):
+
+    if pd.isna(score):
+        return "Ungraded"
+    elif score >= 90:
+        return "A - Must Retain"
+    elif score >= 70:
+        return "B - Healthy"
+    elif score >= 50:
+        return "C - Needs Review"
+    else:
+        return "D - Reassess Relationship"
+
+
+overall_profile_grade = assign_grade(overall_profile_score)
+
+
+col1, col2 = st.columns(2, gap="small")
+
+col1.metric(
+    "Overall Profile Score",
+    f"{overall_profile_score:.2f}"
+    if pd.notna(overall_profile_score) else "N/A"
+)
+
+col2.metric(
+    "Overall Profile Grade",
+    overall_profile_grade
+)
+
+
+col1, col2, col3 = st.columns(3, gap="small")
+
+col1.metric(
+    "Cash Flow Risk Score",
+    f"{cashflow_score:.2f}"
+    if pd.notna(cashflow_score) else "N/A",
+    help="Measures customer payment terms and overdue receivables exposure."
+)
+
+col2.metric(
+    "Revenue Score",
+    f"{revenue_score:.2f}"
+    if pd.notna(revenue_score) else "N/A",
+    help="Measures the customer's contribution to total revenue."
+)
+
+col3.metric(
+    "Loyalty Score",
+    f"{loyalty_score:.2f}"
+    if pd.notna(loyalty_score) else "N/A",
+    help="Measures purchasing frequency and customer loyalty."
+)
+
+st.divider()
+
+
+# ==================================================
+# 3. CUSTOMER PRIORITY & ACTION CENTER
+# ==================================================
+
+st.markdown(
+    '<div class="section-heading">Customer Priority & Action Center</div>',
+    unsafe_allow_html=True
+)
+
+
+# ==================================================
+# CUSTOMER OVERVIEW
+# ==================================================
+
+st.markdown(
+    '<div class="section-neutral" style="font-size:14px; '
+    'font-weight:700; margin-top:10px; margin-bottom:8px;">'
+    'Customer Overview</div>',
+    unsafe_allow_html=True
+)
+
+total_customers = df["master_company_name"].nunique()
+
+repeat_customers = (
+    df[
+        df["total_orders"].fillna(0) >= 2
+    ]["master_company_name"].nunique()
+)
+
+active_customers = df["l90d_active"].fillna(0).sum()
+
+inactive_customers = (
+    df[
+        df["days_since_last_purchase"].fillna(0) > 90
+    ]["master_company_name"].nunique()
+)
+
+new_customers = df["new_customer_l30d"].fillna(0).sum()
+
+
+col1, col2, col3, col4, col5 = st.columns(5, gap="small")
+
+col1.metric(
+    "Total Customers",
+    f"{total_customers:,.0f}"
+)
+
+col2.metric(
+    "Repeat Customers",
+    f"{repeat_customers:,.0f}",
+    help="Customers with at least 2 orders."
+)
+
+col3.metric(
+    "Active Customers",
+    f"{active_customers:,.0f}",
+    help="Customers who placed an order in the last 90 days."
+)
+
+col4.metric(
+    "Inactive Customers",
+    f"{inactive_customers:,.0f}",
+    help="Customers with no purchase in the last 90 days."
+)
+
+col5.metric(
+    "New Customers",
+    f"{new_customers:,.0f}",
+    help="Customers whose first purchase was within the last 30 days."
+)
+
+
+# ==================================================
+# REVIEW ACTIVE QUOTATIONS
+# ==================================================
+
+st.markdown(
+    '<div class="section-blue" style="font-size:14px; '
+    'font-weight:700; margin-top:16px; margin-bottom:8px;">'
+    'Review Active Quotations</div>',
+    unsafe_allow_html=True
+)
+
+customers_with_active_quotations = df[
+    df["active_quotation_count"].fillna(0) > 0
+]["master_company_name"].nunique()
+
+active_quotation_count = (
+    df["active_quotation_count"].fillna(0).sum()
+)
+
+expiring_quotation_count = (
+    df["expiring_quotation_count"].fillna(0).sum()
+)
+
+active_quotation_amount = (
+    df["active_quotation_amount"].fillna(0).sum()
+)
+
+
+col1, col2, col3, col4 = st.columns(4, gap="small")
+
+col1.metric(
+    "Customers with Active Quotations",
+    f"{customers_with_active_quotations:,.0f}",
+    help="Number of unique customers with at least one active quotation."
+)
+
+col2.metric(
+    "Active Quotations Count",
+    f"{active_quotation_count:,.0f}",
+    help="Total number of active quotations."
+)
+
+col3.metric(
+    "Quotations Expiring Soon",
+    f"{expiring_quotation_count:,.0f}",
+    help="Active quotations with a validity date within the next 7 days."
+)
+
+col4.metric(
+    "Active Quotation Amount",
+    f"₱{active_quotation_amount:,.0f}",
+    help="Total untaxed amount of active quotations."
+)
+
+
+# ==================================================
+# COLLECT OVERDUE PAYMENTS
+# ==================================================
+
+st.markdown(
+    '<div class="section-red" style="font-size:14px; '
+    'font-weight:700; margin-top:16px; margin-bottom:8px;">'
+    'Collect Overdue Payments</div>',
+    unsafe_allow_html=True
+)
+
+overdue_customers = df[
+    df["amount_overdue"].fillna(0) > 0
+]["master_company_name"].nunique()
+
+overdue_invoices = (
+    df["count_invoices_overdue"].fillna(0).sum()
+)
+
+overdue_ar = (
+    df["amount_overdue"].fillna(0).sum()
+)
+
+overdue_df = df[
+    (df["amount_overdue"].fillna(0) > 0) &
+    (df["count_invoices_overdue"].fillna(0) > 0)
+].copy()
+
+total_overdue_invoice_count = (
+    overdue_df["count_invoices_overdue"].sum()
+)
+
+if total_overdue_invoice_count > 0:
+
+    avg_days_overdue_ar = (
+        (
+            overdue_df["avg_days_overdue"].fillna(0) *
+            overdue_df["count_invoices_overdue"]
+        ).sum()
+        / total_overdue_invoice_count
+    )
+
+else:
+
+    avg_days_overdue_ar = 0
+
+
+col1, col2, col3, col4 = st.columns(4, gap="small")
+
+col1.metric(
+    "Customers with Overdue AR",
+    f"{overdue_customers:,.0f}",
+    help="Unique customers with an outstanding overdue balance."
+)
+
+col2.metric(
+    "Overdue Invoices",
+    f"{overdue_invoices:,.0f}",
+    help="Total number of invoices currently overdue."
+)
+
+col3.metric(
+    "Overdue AR",
+    f"₱{overdue_ar:,.0f}",
+    help="Total outstanding accounts receivable that is overdue."
+)
+
+col4.metric(
+    "Avg Days Overdue AR",
+    f"{avg_days_overdue_ar:,.0f} days",
+    help="Weighted average days overdue across overdue invoices."
+)
+
+
+# ==================================================
+# ENGAGE GROWTH OPPORTUNITIES
+# ==================================================
+
+st.markdown(
+    '<div class="section-green" style="font-size:14px; '
+    'font-weight:700; margin-top:16px; margin-bottom:8px;">'
+    'Engage Growth Opportunities</div>',
+    unsafe_allow_html=True
+)
+
+growth_opportunity_segments = [
+    "Developing High-Value",
+    "Developing Mid-Value",
+    "High Value-First Time"
+]
+
+normalized_behaviour = (
+    df["behaviour_segment"]
+    .astype(str)
+    .str.strip()
+    .str.lower()
+    .str.replace("_", " ", regex=False)
+    .str.replace("-", " ", regex=False)
+    .str.replace(r"\s+", " ", regex=True)
+)
+
+normalized_growth_segments = [
+    segment.lower().replace("-", " ")
+    for segment in growth_opportunity_segments
+]
+
+growth_opportunity_df = df[
+    normalized_behaviour.isin(normalized_growth_segments)
+].copy()
+
+growth_opportunity_customers = (
+    growth_opportunity_df["master_company_name"].nunique()
+)
+
+inactive_growth_opportunity_customers = (
+    growth_opportunity_df[
+        growth_opportunity_df[
+            "days_since_last_purchase"
+        ].fillna(0) > 90
+    ]["master_company_name"].nunique()
+)
+
+
+col1, col2 = st.columns(2, gap="small")
+
+col1.metric(
+    "Growth Opportunity Customers",
+    f"{growth_opportunity_customers:,.0f}",
+    help=(
+        "Includes Developing High-Value, Developing Mid-Value, "
+        "and High Value-First Time customers."
+    )
+)
+
+col2.metric(
+    "Inactive Growth Opportunity Customers",
+    f"{inactive_growth_opportunity_customers:,.0f}",
+    help=(
+        "Growth opportunity customers with no purchase "
+        "in the last 90 days."
+    )
+)
+
+
+# ==================================================
+# CUSTOMER TABLE FILTERS
+# PART OF CUSTOMER PRIORITY & ACTION CENTER
+# ==================================================
+
+table_df = df.copy()
+
+
+# --------------------------------------------------
+# ROW 1
+# --------------------------------------------------
+
+filter_row1 = st.columns(3, gap="small")
+
+with filter_row1[0]:
+
+    if "employee_name" in table_df.columns:
+
+        ae_options = sorted(
+            table_df["employee_name"].dropna().unique()
+        )
+
+        selected_ae = st.multiselect(
+            "AE Name",
+            options=ae_options,
+            default=[]
+        )
+
+    else:
+        selected_ae = []
+
+
+with filter_row1[1]:
+
+    active_quotation_filter = st.selectbox(
+        "Active Quotations",
+        options=["All", "Yes", "No"],
+        index=0
+    )
+
+
+with filter_row1[2]:
+
+    customer_status_filter = st.selectbox(
+        "Customer Status (L90D)",
+        options=["All", "Active", "Inactive"],
+        index=0
+    )
+
+
+# --------------------------------------------------
+# ROW 2
+# --------------------------------------------------
+
+filter_row2 = st.columns(3, gap="small")
+
+with filter_row2[0]:
+
+    new_customer_filter = st.selectbox(
+        "New Customers (L30D)",
+        options=["All", "Yes", "No"],
+        index=0
+    )
+
+
+with filter_row2[1]:
+
+    overdue_ar_filter = st.selectbox(
+        "W/ Overdue AR",
+        options=["All", "Yes", "No"],
+        index=0
+    )
+
+
+with filter_row2[2]:
+
+    if "profile_grade" in table_df.columns:
+
+        grade_options = sorted(
+            table_df["profile_grade"].dropna().unique()
+        )
+
+        selected_grades = st.multiselect(
+            "Profile Grade",
+            options=grade_options,
+            default=[]
+        )
+
+    else:
+        selected_grades = []
+
+
+# --------------------------------------------------
+# ROW 3
+# --------------------------------------------------
+
+filter_row3 = st.columns(3, gap="small")
+
+with filter_row3[0]:
+
+    if "revenue_segment" in table_df.columns:
+
+        revenue_options = sorted(
+            table_df["revenue_segment"].dropna().unique()
+        )
+
+        selected_revenue_segments = st.multiselect(
+            "Revenue Segment",
+            options=revenue_options,
+            default=[]
+        )
+
+    else:
+        selected_revenue_segments = []
+
+
+with filter_row3[1]:
+
+    if "behaviour_segment" in table_df.columns:
+
+        behaviour_options = sorted(
+            table_df["behaviour_segment"].dropna().unique()
+        )
+
+        selected_behaviour_segments = st.multiselect(
+            "Behaviour Segment",
+            options=behaviour_options,
+            default=[]
+        )
+
+    else:
+        selected_behaviour_segments = []
+
+
+with filter_row3[2]:
+
+    if "cashflow_risk_segment" in table_df.columns:
+
+        cashflow_options = sorted(
+            table_df["cashflow_risk_segment"].dropna().unique()
+        )
+
+        selected_cashflow_segments = st.multiselect(
+            "Cash Flow Risk Segment",
+            options=cashflow_options,
+            default=[]
+        )
+
+    else:
+        selected_cashflow_segments = []
+
+
+# ==================================================
+# APPLY TABLE FILTERS
+# ==================================================
+
+if selected_ae:
+
+    table_df = table_df[
+        table_df["employee_name"].isin(selected_ae)
+    ]
+
+
+if active_quotation_filter == "Yes":
+
+    table_df = table_df[
+        table_df["active_quotation_count"].fillna(0) > 0
+    ]
+
+elif active_quotation_filter == "No":
+
+    table_df = table_df[
+        table_df["active_quotation_count"].fillna(0) == 0
+    ]
+
+
+if customer_status_filter == "Active":
+
+    table_df = table_df[
+        table_df["l90d_active"].fillna(0) == 1
+    ]
+
+elif customer_status_filter == "Inactive":
+
+    table_df = table_df[
+        table_df["l90d_active"].fillna(0) == 0
+    ]
+
+
+if new_customer_filter == "Yes":
+
+    table_df = table_df[
+        table_df["new_customer_l30d"].fillna(0) == 1
+    ]
+
+elif new_customer_filter == "No":
+
+    table_df = table_df[
+        table_df["new_customer_l30d"].fillna(0) == 0
+    ]
+
+
+if overdue_ar_filter == "Yes":
+
+    table_df = table_df[
+        table_df["amount_overdue"].fillna(0) > 0
+    ]
+
+elif overdue_ar_filter == "No":
+
+    table_df = table_df[
+        table_df["amount_overdue"].fillna(0) <= 0
+    ]
+
+
+if selected_grades:
+
+    table_df = table_df[
+        table_df["profile_grade"].isin(selected_grades)
+    ]
+
+
+if selected_revenue_segments:
+
+    table_df = table_df[
+        table_df["revenue_segment"].isin(
+            selected_revenue_segments
+        )
+    ]
+
+
+if selected_behaviour_segments:
+
+    table_df = table_df[
+        table_df["behaviour_segment"].isin(
+            selected_behaviour_segments
+        )
+    ]
+
+
+if selected_cashflow_segments:
+
+    table_df = table_df[
+        table_df["cashflow_risk_segment"].isin(
+            selected_cashflow_segments
+        )
+    ]
+
+
+# ==================================================
+# CUSTOMER TABLE
+# ==================================================
+
+st.caption(
+    f"Showing {len(table_df):,} of {len(df):,} customers"
+)
+
+# Preserve original CSV column order.
+
+table_display_df = table_df.rename(
+    columns={
+        "employee_name": "AE Name"
     }
-
-
-    def color_cashflow_risk(value):
-
-        color = risk_colors.get(str(value), "white")
-
-        text_color = (
-            "white"
-            if str(value) in ["Very Healthy", "High Risk"]
-            else "black"
-        )
-
-        return (
-            f"background-color: {color}; "
-            f"color: {text_color}; "
-            f"font-weight: bold"
-        )
-
-
-    if "cashflow_risk_segment" in df.columns:
-
-        styled_df = df.style.map(
-            color_cashflow_risk,
-            subset=["cashflow_risk_segment"]
-        )
-
-    else:
-        styled_df = df
-
-
-    st.dataframe(
-        styled_df,
-        column_config=column_config,
-        use_container_width=True,
-        hide_index=True,
-        height=600
-    )
-
-
-    # Download filtered data
-    csv = df.to_csv(index=False).encode("utf-8")
-
-    st.download_button(
-        label="Download Customer Data (CSV)",
-        data=csv,
-        file_name="promocentral_customer_profiles.csv",
-        mime="text/csv"
-    )
-
-
-# ==================================================
-# TAB 2: ACCOUNTS RECEIVABLE
-# ==================================================
-
-with tab2:
-
-    st.subheader("Accounts Receivable Overview")
-
-    # Calculate AR totals
-    total_ar = df["ar_amount"].sum()
-    unpaid_ar = df["unpaid_ar"].sum()
-    paid_ar = df["paid_ar"].sum()
-    total_overdue = df["amount_overdue"].sum()
-
-    # Calculate percentages relative to total AR
-    if total_ar != 0:
-        unpaid_pct = (unpaid_ar / total_ar) * 100
-        paid_pct = (paid_ar / total_ar) * 100
-        overdue_pct = (total_overdue / total_ar) * 100
-    else:
-        unpaid_pct = 0
-        paid_pct = 0
-        overdue_pct = 0
-
-    # Four topline AR cards
-    col1, col2, col3, col4 = st.columns(4, gap="small")
-
-    col1.metric(
-        "Total AR",
-        f"₱{total_ar:,.2f}"
-    )
-
-    col2.metric(
-        "Unpaid AR",
-        f"₱{unpaid_ar:,.2f} ({unpaid_pct:.1f}%)"
-    )
-
-    col3.metric(
-        "Paid AR",
-        f"₱{paid_ar:,.2f} ({paid_pct:.1f}%)"
-    )
-
-    col4.metric(
-        "Total Overdue",
-        f"₱{total_overdue:,.2f} ({overdue_pct:.1f}%)"
-    )
+)
 
 
 # --------------------------------------------------
+# COLUMN FORMATTING
+# --------------------------------------------------
+
+column_config = {}
+
+for col in table_display_df.select_dtypes(include="number").columns:
+
+    column_config[col] = st.column_config.NumberColumn(
+        col,
+        format="%,.2f"
+    )
+
+
+if "sales_rank" in table_display_df.columns:
+
+    column_config["sales_rank"] = st.column_config.NumberColumn(
+        "Sales Rank",
+        format="%d"
+    )
+
+
+currency_columns = [
+    "total_untaxed_sales",
+    "total_sales",
+    "total_taxed_sales",
+    "ar_amount",
+    "ar_tax",
+    "ar_untaxed",
+    "paid_ar",
+    "unpaid_ar",
+    "amount_overdue",
+    "avg_order_value",
+    "active_quotation_amount",
+    "expiring_quotation_amount"
+]
+
+for col in currency_columns:
+
+    if col in table_display_df.columns:
+
+        column_config[col] = st.column_config.NumberColumn(
+            col,
+            format="₱%,.2f"
+        )
+
+
+# --------------------------------------------------
+# CASH FLOW RISK COLORS
+# --------------------------------------------------
+
+risk_colors = {
+    "Very Healthy": "#D9F0E2",
+    "Healthy": "#E7F3E9",
+    "Low Risk": "#FFF0CC",
+    "High Risk": "#FCE0DC"
+}
+
+
+def color_cashflow_risk(value):
+
+    color = risk_colors.get(
+        str(value),
+        "white"
+    )
+
+    text_color = (
+        "#A93226"
+        if str(value) == "High Risk"
+        else "#252B33"
+    )
+
+    return (
+        f"background-color: {color}; "
+        f"color: {text_color}; "
+        f"font-weight: 600"
+    )
+
+
+if "cashflow_risk_segment" in table_display_df.columns:
+
+    styled_df = table_display_df.style.map(
+        color_cashflow_risk,
+        subset=["cashflow_risk_segment"]
+    )
+
+else:
+
+    styled_df = table_display_df
+
+
+# --------------------------------------------------
+# DISPLAY INTERACTIVE TABLE
+# --------------------------------------------------
+
+st.dataframe(
+    styled_df,
+    column_config=column_config,
+    use_container_width=True,
+    hide_index=True,
+    height=750,
+    key="customer_master_table"
+)
+
+
+# --------------------------------------------------
+# SEPARATE CSV DOWNLOAD
+# --------------------------------------------------
+
+csv = table_display_df.to_csv(
+    index=False
+).encode("utf-8")
+
+st.download_button(
+    label="Download Customer Data (CSV)",
+    data=csv,
+    file_name="promocentral_customer_profiles.csv",
+    mime="text/csv"
+)
+
+
+# ==================================================
 # DEVELOPER WATERMARK
-# --------------------------------------------------
+# ==================================================
 
 st.markdown("""
 <div class="developer-watermark">
