@@ -4,6 +4,7 @@ import pandas as pd
 import altair as alt
 import os
 from datetime import datetime
+from matplotlib.colors import LinearSegmentedColormap, to_hex
 
 
 # ==================================================
@@ -280,7 +281,7 @@ div[data-baseweb="select"] span,
     margin-top: 3px;
 }
 
-/* Preserve the native dataframe toolbar */
+/* Preserve native dataframe toolbar */
 
 div[data-testid="stDataFrame"] {
     border: 1px solid #E6E9ED;
@@ -350,9 +351,6 @@ if "recommended_action" in df.columns:
 # ==================================================
 
 st.sidebar.header("Global Filters")
-
-
-# SNAPSHOT DATE
 
 selected_snapshot_date = st.sidebar.selectbox(
     "Snapshot Date",
@@ -1487,8 +1485,6 @@ elif active_quotation_filter == "No":
         table_df["active_quotation_count"].fillna(0) == 0
     ]
 
-# Quotations expiring within the next 7 days.
-
 if expiring_quotation_filter == "Yes":
     table_df = table_df[
         table_df["expiring_quotation_count"].fillna(0) > 0
@@ -1560,63 +1556,64 @@ if selected_cashflow_segments:
 # CUSTOMER TABLE DISPLAY
 # ==================================================
 
-# Sort customers by sales rank, lowest number first.
-# Missing ranks are placed at the bottom.
+# Sort the full filtered dataset by Priority Score.
+# Keep missing scores at the bottom.
 
-if "sales_rank" in table_df.columns:
-
-    table_df["sales_rank"] = pd.to_numeric(
-        table_df["sales_rank"],
-        errors="coerce"
-    )
-
-    table_df = table_df.sort_values(
-        by="sales_rank",
-        ascending=True,
-        na_position="last"
-    )
-
-
-st.caption(
-    f"Showing {len(table_df):,} of {len(df):,} customers"
+table_df["priority_score"] = pd.to_numeric(
+    table_df["priority_score"],
+    errors="coerce"
 )
 
+table_df = table_df.sort_values(
+    by="priority_score",
+    ascending=False,
+    na_position="last",
+    kind="mergesort"
+).reset_index(drop=True)
+
 
 # --------------------------------------------------
-# VISIBLE COLUMNS
-# Keep raw field names and original CSV order.
+# DEFAULT VISIBLE COLUMNS
 # --------------------------------------------------
 
-visible_columns = [
-    "master_company_name",
-    "employee_name",
-    "profile_grade",
+priority_columns = [
     "sales_rank",
+    "master_company_name",
+    "priority_score",
     "recommended_action",
+    "profile_grade",
+    "total_orders",
+    "total_untaxed_sales",
+    "amount_overdue",
+    "active_quotation_count",
+    "expiring_quotation_count",
+    "active_quotation_amount",
+    "days_since_last_purchase",
     "revenue_segment",
     "behaviour_segment",
-    "cashflow_risk_segment",
-    "total_untaxed_sales",
-    "total_orders",
-    "days_since_last_purchase",
-    "payment_terms",
-    "amount_overdue",
-    "avg_days_overdue",
-    "active_quotation_count",
-    "active_quotation_amount"
+    "cashflow_risk_segment"
 ]
 
-visible_columns = [
-    col for col in visible_columns
+# Only use default columns that exist in the dataset.
+
+default_visible_columns = [
+    col for col in priority_columns
     if col in table_df.columns
 ]
 
-table_display_df = table_df.copy()
+# All other dataset columns remain in table_df.
+# They are not removed from the underlying dataframe.
 
-remaining_columns = [
-    col for col in table_display_df.columns
-    if col not in visible_columns
-]
+
+# --------------------------------------------------
+# TABLE INFORMATION
+# --------------------------------------------------
+
+st.caption(
+    f"Showing {len(table_df):,} of {len(df):,} customers "
+    f"| {len(default_visible_columns):,} default columns displayed "
+    "| Sorted by Priority Score (Highest to Lowest)"
+)
 
 
 # --------------------------------------------------
@@ -1625,22 +1622,16 @@ remaining_columns = [
 
 column_config = {}
 
-for col in remaining_columns:
-    column_config[col] = None
+# Apply numeric formatting to all numeric columns.
 
-
-# Numeric formatting
-
-for col in table_display_df.select_dtypes(
+for col in table_df.select_dtypes(
     include="number"
 ).columns:
 
-    if col not in remaining_columns:
-
-        column_config[col] = st.column_config.NumberColumn(
-            col,
-            format="%,.2f"
-        )
+    column_config[col] = st.column_config.NumberColumn(
+        col,
+        format="%,.2f"
+    )
 
 
 # Currency formatting
@@ -1648,13 +1639,12 @@ for col in table_display_df.select_dtypes(
 currency_columns = [
     "total_untaxed_sales",
     "amount_overdue",
-    "avg_order_value",
     "active_quotation_amount"
 ]
 
 for col in currency_columns:
 
-    if col in table_display_df.columns:
+    if col in table_df.columns:
 
         column_config[col] = st.column_config.NumberColumn(
             col,
@@ -1666,13 +1656,15 @@ for col in currency_columns:
 
 integer_columns = [
     "sales_rank",
+    "priority_score",
     "total_orders",
-    "active_quotation_count"
+    "active_quotation_count",
+    "expiring_quotation_count"
 ]
 
 for col in integer_columns:
 
-    if col in table_display_df.columns:
+    if col in table_df.columns:
 
         column_config[col] = st.column_config.NumberColumn(
             col,
@@ -1680,9 +1672,17 @@ for col in integer_columns:
         )
 
 
+# Hide columns outside the default 15.
+# They remain available in the native column selector.
+
+for col in table_df.columns:
+
+    if col not in default_visible_columns:
+        column_config[col] = None
+
+
 # --------------------------------------------------
 # CONDITIONAL CELL COLORS
-# Profile grade coloring removed.
 # --------------------------------------------------
 
 risk_colors = {
@@ -1796,40 +1796,84 @@ def color_active_quotation_count(value):
 
 
 # --------------------------------------------------
+# PRIORITY SCORE COLOR SCALE
+# PALE BLUE → DEEP CORPORATE BLUE
+# --------------------------------------------------
+
+priority_cmap = LinearSegmentedColormap.from_list(
+    "blue_gradient",
+    [
+        "#EAF3FB",
+        "#B8D4ED",
+        "#6FA8D8",
+        "#2878B5",
+        "#174A78"
+    ]
+)
+
+
+def color_priority_score(value):
+
+    if pd.isna(value):
+        return ""
+
+    try:
+        value = float(value)
+    except (ValueError, TypeError):
+        return ""
+
+    if not 0 <= value <= 100:
+        return ""
+
+    color = to_hex(priority_cmap(value / 100))
+
+    if value >= 65:
+        text_color = "#FFFFFF"
+    else:
+        text_color = "#17324A"
+
+    return (
+        f"background-color: {color}; "
+        f"color: {text_color}; "
+        "font-weight: 700;"
+    )
+
+
+# --------------------------------------------------
 # APPLY STYLES
 # --------------------------------------------------
 
-styled_df = table_display_df.style
+styled_df = table_df.style
 
-if "cashflow_risk_segment" in visible_columns:
-    styled_df = styled_df.map(
-        color_cashflow_risk,
-        subset=["cashflow_risk_segment"]
-    )
+styled_df = styled_df.map(
+    color_priority_score,
+    subset=["priority_score"]
+)
 
-if "recommended_action" in visible_columns:
-    styled_df = styled_df.map(
-        color_recommended_action,
-        subset=["recommended_action"]
-    )
+styled_df = styled_df.map(
+    color_cashflow_risk,
+    subset=["cashflow_risk_segment"]
+)
 
-if "amount_overdue" in visible_columns:
-    styled_df = styled_df.map(
-        color_overdue_amount,
-        subset=["amount_overdue"]
-    )
+styled_df = styled_df.map(
+    color_recommended_action,
+    subset=["recommended_action"]
+)
 
-if "days_since_last_purchase" in visible_columns:
-    styled_df = styled_df.map(
-        color_purchase_recency,
-        subset=["days_since_last_purchase"]
-    )
+styled_df = styled_df.map(
+    color_overdue_amount,
+    subset=["amount_overdue"]
+)
 
-if "active_quotation_count" in visible_columns:
-    styled_df = styled_df.map(
-        color_active_quotation_count,
-        subset=["active_quotation_count"]
-    )
+styled_df = styled_df.map(
+    color_purchase_recency,
+    subset=["days_since_last_purchase"]
+)
+
+styled_df = styled_df.map(
+    color_active_quotation_count,
+    subset=["active_quotation_count"]
+)
 
 
 # --------------------------------------------------
@@ -1839,6 +1883,7 @@ if "active_quotation_count" in visible_columns:
 st.dataframe(
     styled_df,
     column_config=column_config,
+    column_order=default_visible_columns,
     use_container_width=True,
     hide_index=True,
     height=750,
@@ -1847,18 +1892,18 @@ st.dataframe(
 
 
 # --------------------------------------------------
-# DOWNLOAD FILTERED CUSTOMER DATA
+# DOWNLOAD COMPLETE FILTERED CUSTOMER DATA
 # --------------------------------------------------
 
-# Download all columns from the filtered dataset,
-# not only the default visible columns.
+# The underlying dataframe retains all columns.
+# Export the complete filtered and sorted dataset.
 
 csv = table_df.to_csv(
     index=False
 ).encode("utf-8")
 
 st.download_button(
-    label="Download Customer Data (CSV)",
+    label="Download Complete Customer Data (CSV)",
     data=csv,
     file_name="promocentral_customer_profiles.csv",
     mime="text/csv"
