@@ -217,7 +217,71 @@ div[data-baseweb="select"] span,
     font-size: 11px !important;
 }
 
+/* Overdue AR KPI card */
+
+.overdue-kpi {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-height: 68px;
+    background: #FFFFFF;
+    border: 1px solid #E6E9ED;
+    border-radius: 9px;
+    padding: 8px 11px;
+    box-shadow: 0 1px 2px rgba(20, 30, 40, 0.025);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.overdue-kpi-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    line-height: 1.3;
+    font-weight: 500;
+    color: #737B86;
+    margin-bottom: 7px;
+}
+
+.overdue-kpi-value {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    gap: 5px;
+    font-family: 'Inter', sans-serif;
+    font-size: 23px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #252B33;
+    letter-spacing: -0.5px;
+}
+
+.overdue-kpi-amount {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.overdue-kpi-percentage {
+    flex: 0 0 auto;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #E85D4A;
+    letter-spacing: 0;
+}
+
+.overdue-kpi-help {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    line-height: 1.3;
+    color: #737B86;
+    margin-top: 3px;
+}
+
 /* Preserve the native dataframe toolbar */
+
 div[data-testid="stDataFrame"] {
     border: 1px solid #E6E9ED;
     border-radius: 9px;
@@ -253,13 +317,11 @@ logo_file = "promo_central_logo.webp"
 
 df = pd.read_csv(data_file)
 
-# Convert snapshot dates to datetime.
 df["snapshot_date"] = pd.to_datetime(
     df["snapshot_date"],
     errors="coerce"
 ).dt.normalize()
 
-# Get available snapshot dates, newest first.
 snapshot_dates = sorted(
     df["snapshot_date"].dropna().unique(),
     reverse=True
@@ -272,10 +334,8 @@ if not snapshot_dates:
     )
     st.stop()
 
-# Latest available snapshot.
 latest_snapshot_date = snapshot_dates[0]
 
-# Blank out all recommended actions containing "Nurture".
 if "recommended_action" in df.columns:
     nurture_mask = (
         df["recommended_action"]
@@ -292,9 +352,7 @@ if "recommended_action" in df.columns:
 st.sidebar.header("Global Filters")
 
 
-# --------------------------------------------------
-# SNAPSHOT DATE - FIRST FILTER
-# --------------------------------------------------
+# SNAPSHOT DATE
 
 selected_snapshot_date = st.sidebar.selectbox(
     "Snapshot Date",
@@ -306,18 +364,14 @@ selected_snapshot_date = st.sidebar.selectbox(
     key="snapshot_date_filter"
 )
 
-# Filter the entire dashboard to the selected snapshot.
 df = df[
     df["snapshot_date"] == selected_snapshot_date
 ].copy()
 
-# Base dataset for global filter options.
 base_df = df.copy()
 
 
-# --------------------------------------------------
 # CUSTOMER NAME SEARCH
-# --------------------------------------------------
 
 search = st.sidebar.text_input(
     "Customer Name Search",
@@ -335,9 +389,7 @@ if search.strip():
     ]
 
 
-# --------------------------------------------------
 # AE NAME
-# --------------------------------------------------
 
 if "employee_name" in base_df.columns:
 
@@ -357,9 +409,7 @@ if "employee_name" in base_df.columns:
         ]
 
 
-# --------------------------------------------------
 # PAYMENT TERMS
-# --------------------------------------------------
 
 if "payment_terms" in base_df.columns:
 
@@ -379,9 +429,7 @@ if "payment_terms" in base_df.columns:
         ]
 
 
-# --------------------------------------------------
 # REVENUE SEGMENT
-# --------------------------------------------------
 
 if "revenue_segment" in base_df.columns:
 
@@ -401,9 +449,7 @@ if "revenue_segment" in base_df.columns:
         ]
 
 
-# --------------------------------------------------
 # BEHAVIOUR SEGMENT
-# --------------------------------------------------
 
 if "behaviour_segment" in base_df.columns:
 
@@ -423,9 +469,7 @@ if "behaviour_segment" in base_df.columns:
         ]
 
 
-# --------------------------------------------------
 # CASH FLOW RISK
-# --------------------------------------------------
 
 if "cashflow_risk_segment" in base_df.columns:
 
@@ -597,9 +641,7 @@ chart_information = {
 }
 
 
-# --------------------------------------------------
 # FOUR CHARTS IN ONE ROW
-# --------------------------------------------------
 
 chart_cols = st.columns(4, gap="small")
 
@@ -1027,7 +1069,7 @@ col2.metric(
 )
 
 col3.metric(
-    "Quotations Expiring Soon",
+    "Quotations Expiring in 7 Days",
     f"{expiring_quotation_count:,.0f}",
     help="Active quotations with a validity date within the next 7 days."
 )
@@ -1060,6 +1102,14 @@ overdue_invoices = (
 
 overdue_ar = (
     df["amount_overdue"].fillna(0).sum()
+)
+
+total_ar = df["ar_amount"].fillna(0).sum()
+
+overdue_ar_percentage = (
+    overdue_ar / total_ar * 100
+    if total_ar > 0
+    else 0
 )
 
 overdue_df = df[
@@ -1099,11 +1149,26 @@ col2.metric(
     help="Total number of invoices currently overdue."
 )
 
-col3.metric(
-    "Overdue AR",
-    f"₱{overdue_ar:,.0f}",
-    help="Total outstanding accounts receivable that is overdue."
-)
+with col3:
+    st.markdown(
+        f"""
+        <div class="overdue-kpi">
+            <div class="overdue-kpi-label">Overdue AR</div>
+            <div class="overdue-kpi-value">
+                <span class="overdue-kpi-amount">
+                    ₱{overdue_ar:,.0f}
+                </span>
+                <span class="overdue-kpi-percentage">
+                    ({overdue_ar_percentage:.1f}%)
+                </span>
+            </div>
+            <div class="overdue-kpi-help">
+                Percentage of total AR
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
 col4.metric(
     "Avg Days Overdue AR",
@@ -1211,20 +1276,21 @@ st.markdown(
 
 # ==================================================
 # CUSTOMER TABLE FILTERS
-# TWO ROWS
+# EXACTLY TWO ROWS
 # ==================================================
 
 table_df = df.copy()
 
 
-# ROW 1: FIVE FILTERS
-# Recommended Action is the first filter.
+# ROW 1: SIX FILTERS
 
 filter_row1 = st.columns(
-    [1.4, 1, 1, 1, 1],
+    [1.4, 1, 1, 1, 1, 1],
     gap="small"
 )
 
+
+# Recommended Action
 
 with filter_row1[0]:
 
@@ -1249,6 +1315,8 @@ with filter_row1[0]:
         selected_actions = []
 
 
+# AE Name
+
 with filter_row1[1]:
 
     if "employee_name" in table_df.columns:
@@ -1268,6 +1336,8 @@ with filter_row1[1]:
         selected_ae = []
 
 
+# Active Quotations
+
 with filter_row1[2]:
 
     active_quotation_filter = st.selectbox(
@@ -1277,7 +1347,20 @@ with filter_row1[2]:
     )
 
 
+# Quotations Expiring in 7 Days
+
 with filter_row1[3]:
+
+    expiring_quotation_filter = st.selectbox(
+        "Quotations Expiring in 7 Days",
+        ["All", "Yes", "No"],
+        key="table_expiring_quotation_filter"
+    )
+
+
+# Customer Status
+
+with filter_row1[4]:
 
     customer_status_filter = st.selectbox(
         "Customer Status (L90D)",
@@ -1286,7 +1369,9 @@ with filter_row1[3]:
     )
 
 
-with filter_row1[4]:
+# New Customers
+
+with filter_row1[5]:
 
     new_customer_filter = st.selectbox(
         "New Customers (L30D)",
@@ -1303,6 +1388,8 @@ filter_row2 = st.columns(
 )
 
 
+# Overdue AR
+
 with filter_row2[0]:
 
     overdue_ar_filter = st.selectbox(
@@ -1311,6 +1398,8 @@ with filter_row2[0]:
         key="table_overdue_filter"
     )
 
+
+# Profile Grade
 
 with filter_row2[1]:
 
@@ -1326,6 +1415,8 @@ with filter_row2[1]:
     )
 
 
+# Revenue Segment
+
 with filter_row2[2]:
 
     revenue_options = sorted(
@@ -1340,6 +1431,8 @@ with filter_row2[2]:
     )
 
 
+# Behaviour Segment
+
 with filter_row2[3]:
 
     behaviour_options = sorted(
@@ -1353,6 +1446,8 @@ with filter_row2[3]:
         key="table_behaviour_filter"
     )
 
+
+# Cash Flow Risk
 
 with filter_row2[4]:
 
@@ -1377,12 +1472,10 @@ if selected_actions:
         table_df["recommended_action"].isin(selected_actions)
     ]
 
-
 if selected_ae:
     table_df = table_df[
         table_df["employee_name"].isin(selected_ae)
     ]
-
 
 if active_quotation_filter == "Yes":
     table_df = table_df[
@@ -1394,6 +1487,17 @@ elif active_quotation_filter == "No":
         table_df["active_quotation_count"].fillna(0) == 0
     ]
 
+# Quotations expiring within the next 7 days.
+
+if expiring_quotation_filter == "Yes":
+    table_df = table_df[
+        table_df["expiring_quotation_count"].fillna(0) > 0
+    ]
+
+elif expiring_quotation_filter == "No":
+    table_df = table_df[
+        table_df["expiring_quotation_count"].fillna(0) == 0
+    ]
 
 if customer_status_filter == "Active":
     table_df = table_df[
@@ -1405,7 +1509,6 @@ elif customer_status_filter == "Inactive":
         table_df["l90d_active"].fillna(0) == 0
     ]
 
-
 if new_customer_filter == "Yes":
     table_df = table_df[
         table_df["new_customer_l30d"].fillna(0) == 1
@@ -1415,7 +1518,6 @@ elif new_customer_filter == "No":
     table_df = table_df[
         table_df["new_customer_l30d"].fillna(0) == 0
     ]
-
 
 if overdue_ar_filter == "Yes":
     table_df = table_df[
@@ -1427,12 +1529,10 @@ elif overdue_ar_filter == "No":
         table_df["amount_overdue"].fillna(0) <= 0
     ]
 
-
 if selected_grades:
     table_df = table_df[
         table_df["profile_grade"].isin(selected_grades)
     ]
-
 
 if selected_revenue_segments:
     table_df = table_df[
@@ -1441,14 +1541,12 @@ if selected_revenue_segments:
         )
     ]
 
-
 if selected_behaviour_segments:
     table_df = table_df[
         table_df["behaviour_segment"].isin(
             selected_behaviour_segments
         )
     ]
-
 
 if selected_cashflow_segments:
     table_df = table_df[
@@ -1464,7 +1562,9 @@ if selected_cashflow_segments:
 
 # Sort customers by sales rank, lowest number first.
 # Missing ranks are placed at the bottom.
+
 if "sales_rank" in table_df.columns:
+
     table_df["sales_rank"] = pd.to_numeric(
         table_df["sales_rank"],
         errors="coerce"
@@ -1506,16 +1606,13 @@ visible_columns = [
     "active_quotation_amount"
 ]
 
-# Only include fields that actually exist in the CSV.
 visible_columns = [
     col for col in visible_columns
     if col in table_df.columns
 ]
 
-# Preserve original CSV column order.
 table_display_df = table_df.copy()
 
-# Identify columns hidden from the default view.
 remaining_columns = [
     col for col in table_display_df.columns
     if col not in visible_columns
@@ -1528,18 +1625,18 @@ remaining_columns = [
 
 column_config = {}
 
-# Hide columns not included in the default view.
-# They remain accessible through the native toolbar.
 for col in remaining_columns:
     column_config[col] = None
 
 
 # Numeric formatting
+
 for col in table_display_df.select_dtypes(
     include="number"
 ).columns:
 
     if col not in remaining_columns:
+
         column_config[col] = st.column_config.NumberColumn(
             col,
             format="%,.2f"
@@ -1547,6 +1644,7 @@ for col in table_display_df.select_dtypes(
 
 
 # Currency formatting
+
 currency_columns = [
     "total_untaxed_sales",
     "amount_overdue",
@@ -1565,6 +1663,7 @@ for col in currency_columns:
 
 
 # Whole-number columns
+
 integer_columns = [
     "sales_rank",
     "total_orders",
@@ -1684,7 +1783,7 @@ def color_purchase_recency(value):
 def color_active_quotation_count(value):
 
     try:
-        if pd.notna(value) and float(value) == 1:
+        if pd.notna(value) and float(value) >= 1:
             return (
                 "background-color: #D9F0E2; "
                 "color: #276749; "
@@ -1696,7 +1795,10 @@ def color_active_quotation_count(value):
     return ""
 
 
-# Apply styles only to columns visible in the default view.
+# --------------------------------------------------
+# APPLY STYLES
+# --------------------------------------------------
+
 styled_df = table_display_df.style
 
 if "cashflow_risk_segment" in visible_columns:
@@ -1731,7 +1833,7 @@ if "active_quotation_count" in visible_columns:
 
 
 # --------------------------------------------------
-# DISPLAY TABLE
+# DISPLAY NATIVE STREAMLIT TABLE
 # --------------------------------------------------
 
 st.dataframe(
@@ -1750,6 +1852,7 @@ st.dataframe(
 
 # Download all columns from the filtered dataset,
 # not only the default visible columns.
+
 csv = table_df.to_csv(
     index=False
 ).encode("utf-8")
