@@ -7,3 +7,5 @@ seaborn
 jupyter
 nbconvert
 ipykernel
+streamlit
+altair

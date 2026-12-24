@@ -120,6 +120,11 @@ p, label, .stCaption {
     padding-left: 9px;
 }
 
+
+/* ==================================================
+   CONSISTENT KPI CARD STYLING
+   ================================================== */
+
 div[data-testid="stMetric"] {
     background: #FFFFFF;
     border: 1px solid #E6E9ED;
@@ -129,23 +134,36 @@ div[data-testid="stMetric"] {
     box-shadow: 0 1px 2px rgba(20, 30, 40, 0.025);
 }
 
-div[data-testid="stMetricLabel"] {
+/* KPI LABELS */
+
+div[data-testid="stMetricLabel"],
+div[data-testid="stMetricLabel"] * {
     font-family: 'Inter', sans-serif !important;
     font-size: 11px !important;
     font-weight: 500 !important;
     color: #737B86 !important;
 }
 
-div[data-testid="stMetricValue"] {
+/* KPI VALUES */
+
+div[data-testid="stMetricValue"],
+div[data-testid="stMetricValue"] *,
+div[data-testid="stMetricValue"] p {
     font-family: 'Inter', sans-serif !important;
-    font-size: 23px !important;
+    font-size: 18px !important;
     font-weight: 700 !important;
     color: #252B33 !important;
+    line-height: 1.2 !important;
 }
 
 div[data-testid="stMetric"] button {
     color: #2878B5 !important;
 }
+
+
+/* ==================================================
+   GENERAL COMPONENT STYLING
+   ================================================== */
 
 div[data-testid="stVerticalBlockBorderWrapper"] {
     background: #FFFFFF;
@@ -218,7 +236,11 @@ div[data-baseweb="select"] span,
     font-size: 11px !important;
 }
 
-/* Overdue AR KPI card */
+
+/* ==================================================
+   OVERDUE AR KPI CARD
+   Same value size, weight, and color as other KPIs
+   ================================================== */
 
 .overdue-kpi {
     box-sizing: border-box;
@@ -251,25 +273,22 @@ div[data-baseweb="select"] span,
     white-space: nowrap;
     gap: 5px;
     font-family: 'Inter', sans-serif;
-    font-size: 23px;
+    font-size: 18px;
     line-height: 1.2;
     font-weight: 700;
     color: #252B33;
-    letter-spacing: -0.5px;
+    letter-spacing: 0;
 }
 
-.overdue-kpi-amount {
+.overdue-kpi-amount,
+.overdue-kpi-percentage {
     flex: 0 1 auto;
     min-width: 0;
-}
-
-.overdue-kpi-percentage {
-    flex: 0 0 auto;
     font-family: 'Inter', sans-serif;
-    font-size: 12px;
+    font-size: 18px;
     line-height: 1.2;
     font-weight: 700;
-    color: #E85D4A;
+    color: #252B33;
     letter-spacing: 0;
 }
 
@@ -281,7 +300,10 @@ div[data-baseweb="select"] span,
     margin-top: 3px;
 }
 
-/* Preserve native dataframe toolbar */
+
+/* ==================================================
+   DATAFRAME
+   ================================================== */
 
 div[data-testid="stDataFrame"] {
     border: 1px solid #E6E9ED;
