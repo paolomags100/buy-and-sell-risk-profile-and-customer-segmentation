@@ -1,0 +1,29 @@
+name: PromoCentral Daily Refresh
+
+on:
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Verify notebook and source files
+        run: |
+          test -f pc_notebook.ipynb
+          test -f pc_customer_mapping_f.xlsx
+          test -f "offline-data/Receivables Aging as of December 4, 2026.xlsx"
+          echo "All required files found."
