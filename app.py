@@ -556,7 +556,12 @@ else:
 
 
 segment_sort_orders = {
-    "profile_grade": ["A", "B", "C", "D"],
+    "profile_grade": [
+        "A - Ideal",
+        "B - Stable",
+        "C - Risky",
+        "D - Low Value"
+    ],
     "revenue_segment": ["Whale", "Dolphin", "Fish"],
     "behaviour_segment": [
         "Established Bulk",
@@ -590,10 +595,12 @@ chart_information = {
     Combines revenue contribution, cash-flow risk,
     and purchasing behaviour.
 
-    - **A – Must Retain:** Strong overall profile.
-    - **B – Healthy:** Generally healthy profile.
-    - **C – Needs Review:** Requires closer attention.
-    - **D – Reassess Relationship:** Weak overall profile.
+    - **A – Ideal:** Strong overall customer profile.
+    - **B – Stable:** Generally healthy and stable customer profile.
+    - **C – Risky:** Requires closer attention due to weaknesses
+      across one or more customer profile dimensions.
+    - **D – Low Value:** Limited overall contribution based on
+      the customer scoring model.
     """,
 
     "revenue_segment": """
@@ -903,13 +910,13 @@ def assign_grade(score):
     if pd.isna(score):
         return "Ungraded"
     elif score >= 90:
-        return "A - Must Retain"
+        return "A - Ideal"
     elif score >= 70:
-        return "B - Healthy"
+        return "B - Stable"
     elif score >= 50:
-        return "C - Needs Review"
+        return "C - Risky"
     else:
-        return "D - Reassess Relationship"
+        return "D - Low Value"
 
 
 overall_profile_grade = assign_grade(overall_profile_score)
