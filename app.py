@@ -134,8 +134,6 @@ div[data-testid="stMetric"] {
     box-shadow: 0 1px 2px rgba(20, 30, 40, 0.025);
 }
 
-/* KPI LABELS */
-
 div[data-testid="stMetricLabel"],
 div[data-testid="stMetricLabel"] * {
     font-family: 'Inter', sans-serif !important;
@@ -143,8 +141,6 @@ div[data-testid="stMetricLabel"] * {
     font-weight: 500 !important;
     color: #737B86 !important;
 }
-
-/* KPI VALUES */
 
 div[data-testid="stMetricValue"],
 div[data-testid="stMetricValue"] *,
@@ -239,7 +235,6 @@ div[data-baseweb="select"] span,
 
 /* ==================================================
    OVERDUE AR KPI CARD
-   Same value size, weight, and color as other KPIs
    ================================================== */
 
 .overdue-kpi {
@@ -578,7 +573,7 @@ else:
 
 
 segment_sort_orders = {
-    "profile_grade": [
+    "longevity_grade": [
         "A - Ideal",
         "B - Stable",
         "C - Risky",
@@ -602,7 +597,7 @@ segment_sort_orders = {
 
 
 segment_columns = [
-    ("Profile Grade", "profile_grade"),
+    ("Longevity Grade", "longevity_grade"),
     ("Revenue Segments", "revenue_segment"),
     ("Loyalty Segments", "behaviour_segment"),
     ("Cash Flow Risk Segments", "cashflow_risk_segment")
@@ -611,7 +606,7 @@ segment_columns = [
 
 chart_information = {
 
-    "profile_grade": """
+    "longevity_grade": """
     **Overall customer profile**
 
     Combines revenue contribution, cash-flow risk,
@@ -832,7 +827,7 @@ for chart_col, (chart_title, segment_column) in zip(
 
             bar_color = (
                 "#2E8B57"
-                if segment_column == "profile_grade"
+                if segment_column == "longevity_grade"
                 else "#2878B5"
             )
 
@@ -941,7 +936,7 @@ def assign_grade(score):
         return "D - Low Value"
 
 
-overall_profile_grade = assign_grade(overall_profile_score)
+overall_longevity_grade = assign_grade(overall_profile_score)
 
 
 col1, col2 = st.columns(2, gap="small")
@@ -953,8 +948,8 @@ col1.metric(
 )
 
 col2.metric(
-    "Overall Profile Grade",
-    overall_profile_grade
+    "Overall Longevity Grade",
+    overall_longevity_grade
 )
 
 
@@ -1013,18 +1008,31 @@ repeat_customers = (
     ]["master_company_name"].nunique()
 )
 
-active_customers = df["l90d_active"].fillna(0).sum()
+active_customers = (
+    df.loc[
+        df["recency_status"] == "Active",
+        "master_company_name"
+    ].nunique()
+)
+
+lapsing_customers = (
+    df.loc[
+        df["recency_status"] == "Lapsing",
+        "master_company_name"
+    ].nunique()
+)
 
 inactive_customers = (
-    df[
-        df["days_since_last_purchase"].fillna(0) > 90
-    ]["master_company_name"].nunique()
+    df.loc[
+        df["recency_status"] == "Inactive",
+        "master_company_name"
+    ].nunique()
 )
 
 new_customers = df["new_customer_l30d"].fillna(0).sum()
 
 
-col1, col2, col3, col4, col5 = st.columns(5, gap="small")
+col1, col2, col3, col4, col5, col6 = st.columns(6, gap="small")
 
 col1.metric("Total Customers", f"{total_customers:,.0f}")
 
@@ -1037,16 +1045,22 @@ col2.metric(
 col3.metric(
     "Active Customers",
     f"{active_customers:,.0f}",
-    help="Customers who placed an order in the last 90 days."
+    help="Customers with at least one order in the last 60 days."
 )
 
 col4.metric(
-    "Inactive Customers",
-    f"{inactive_customers:,.0f}",
-    help="Customers with no purchase in the last 90 days."
+    "Lapsing Customers",
+    f"{lapsing_customers:,.0f}",
+    help="Customers with no orders in the last 60 days, but at least one order in the last 90 days."
 )
 
 col5.metric(
+    "Inactive Customers",
+    f"{inactive_customers:,.0f}",
+    help="Customers with no orders in the last 90 days."
+)
+
+col6.metric(
     "New Customers",
     f"{new_customers:,.0f}",
     help="Customers whose first purchase was within the last 30 days."
@@ -1385,14 +1399,14 @@ with filter_row1[3]:
     )
 
 
-# Customer Status
+# Seller Status
 
 with filter_row1[4]:
 
-    customer_status_filter = st.selectbox(
-        "Customer Status (L90D)",
-        ["All", "Active", "Inactive"],
-        key="table_status_filter"
+    seller_status_filter = st.selectbox(
+        "Seller Status",
+        ["All", "Active", "Lapsing", "Inactive"],
+        key="table_seller_status_filter"
     )
 
 
@@ -1426,16 +1440,16 @@ with filter_row2[0]:
     )
 
 
-# Profile Grade
+# Longevity Grade
 
 with filter_row2[1]:
 
     grade_options = sorted(
-        table_df["profile_grade"].dropna().unique()
+        table_df["longevity_grade"].dropna().unique()
     )
 
     selected_grades = st.multiselect(
-        "Profile Grade",
+        "Longevity Grade",
         options=grade_options,
         default=[],
         key="table_grade_filter"
@@ -1524,14 +1538,9 @@ elif expiring_quotation_filter == "No":
         table_df["expiring_quotation_count"].fillna(0) == 0
     ]
 
-if customer_status_filter == "Active":
+if seller_status_filter != "All":
     table_df = table_df[
-        table_df["l90d_active"].fillna(0) == 1
-    ]
-
-elif customer_status_filter == "Inactive":
-    table_df = table_df[
-        table_df["l90d_active"].fillna(0) == 0
+        table_df["recency_status"] == seller_status_filter
     ]
 
 if new_customer_filter == "Yes":
@@ -1556,7 +1565,7 @@ elif overdue_ar_filter == "No":
 
 if selected_grades:
     table_df = table_df[
-        table_df["profile_grade"].isin(selected_grades)
+        table_df["longevity_grade"].isin(selected_grades)
     ]
 
 if selected_revenue_segments:
@@ -1585,9 +1594,6 @@ if selected_cashflow_segments:
 # CUSTOMER TABLE DISPLAY
 # ==================================================
 
-# Sort the full filtered dataset by Priority Score.
-# Keep missing scores at the bottom.
-
 table_df["priority_score"] = pd.to_numeric(
     table_df["priority_score"],
     errors="coerce"
@@ -1610,7 +1616,7 @@ priority_columns = [
     "master_company_name",
     "priority_score",
     "recommended_action",
-    "profile_grade",
+    "longevity_grade",
     "total_orders",
     "total_untaxed_sales",
     "amount_overdue",
@@ -1623,15 +1629,10 @@ priority_columns = [
     "cashflow_risk_segment"
 ]
 
-# Only use default columns that exist in the dataset.
-
 default_visible_columns = [
     col for col in priority_columns
     if col in table_df.columns
 ]
-
-# All other dataset columns remain in table_df.
-# They are not removed from the underlying dataframe.
 
 
 # --------------------------------------------------
@@ -1650,8 +1651,6 @@ st.caption(
 # --------------------------------------------------
 
 column_config = {}
-
-# Apply numeric formatting to all numeric columns.
 
 for col in table_df.select_dtypes(
     include="number"
@@ -1702,7 +1701,6 @@ for col in integer_columns:
 
 
 # Hide columns outside the default 15.
-# They remain available in the native column selector.
 
 for col in table_df.columns:
 
@@ -1826,7 +1824,6 @@ def color_active_quotation_count(value):
 
 # --------------------------------------------------
 # PRIORITY SCORE COLOR SCALE
-# PALE BLUE → DEEP CORPORATE BLUE
 # --------------------------------------------------
 
 priority_cmap = LinearSegmentedColormap.from_list(
@@ -1923,9 +1920,6 @@ st.dataframe(
 # --------------------------------------------------
 # DOWNLOAD COMPLETE FILTERED CUSTOMER DATA
 # --------------------------------------------------
-
-# The underlying dataframe retains all columns.
-# Export the complete filtered and sorted dataset.
 
 csv = table_df.to_csv(
     index=False
